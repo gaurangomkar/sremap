@@ -71,7 +71,7 @@ func TestRoutes(t *testing.T) {
 func TestRouteRole(t *testing.T) {
 	for in, want := range map[string]string{
 		"/-/healthy": "liveness", "/-/ready": "readiness", "/livez": "liveness",
-		"/debug/pprof/": "debug", "/api/v2/alerts": "api", "/status": "health",
+		"/debug/pprof/": "debug", "/api/v2/alerts": "api", "/status": "api", "/ping": "health",
 	} {
 		if got := routeRole(in); got != want {
 			t.Errorf("routeRole(%q) = %q, want %q", in, got, want)

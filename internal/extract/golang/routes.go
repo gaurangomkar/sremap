@@ -28,7 +28,7 @@ var roles = []struct {
 }{
 	{"readiness", regexp.MustCompile(`(?i)(readyz|readiness|/-/ready|/ready\b)`)},
 	{"liveness", regexp.MustCompile(`(?i)(livez|liveness|/alive\b|/-/healthy)`)},
-	{"health", regexp.MustCompile(`(?i)(healthz|/health\b|/healthcheck|/ping\b|/status\b)`)},
+	{"health", regexp.MustCompile(`(?i)(healthz|/health\b|/healthcheck|/ping\b)`)},
 	{"metrics", regexp.MustCompile(`(?i)/metrics\b`)},
 	{"debug", regexp.MustCompile(`(?i)/debug/`)},
 	{"reload", regexp.MustCompile(`(?i)/-/reload\b`)},
