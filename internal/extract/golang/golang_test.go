@@ -117,3 +117,22 @@ func TestIsGenerated(t *testing.T) {
 		t.Error("expected not generated")
 	}
 }
+
+func TestImportFacts(t *testing.T) {
+	res := extractFixture(t, "imports.go")
+	mustFind(t, res, inventory.KindDependency, "postgres", "PostgreSQL (lib/pq)")
+	mustFind(t, res, inventory.KindDependency, "aws", "AWS SDK v2: sqs")
+	mustFind(t, res, inventory.KindResilience, "circuit-breaker", "sony/gobreaker")
+	mustFind(t, res, inventory.KindTelemetry, "logging", "log/slog")
+	mustFind(t, res, inventory.KindTelemetry, "tracing", "OpenTelemetry instrumentation (otelhttp)")
+	mustFind(t, res, inventory.KindEndpoint, "debug", "/debug/pprof/")
+	if len(gapsByRule(res, "pprof-on-default-mux")) != 1 {
+		t.Errorf("expected one pprof gap, got %v", res.Gaps)
+	}
+	// net/http and database/sql alone are not reported as dependencies.
+	for _, f := range res.Facts {
+		if f.Detail == "database/sql" {
+			t.Errorf("database/sql import should not be a fact: %+v", f)
+		}
+	}
+}
