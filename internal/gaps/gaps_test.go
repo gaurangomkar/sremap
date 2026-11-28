@@ -44,7 +44,7 @@ func TestWellCoveredService(t *testing.T) {
 		fact(inventory.KindEndpoint, "http", "/readyz", map[string]string{"role": "readiness"}),
 		fact(inventory.KindMetric, "prometheus", "app_requests_total", nil),
 		fact(inventory.KindDependency, "postgres", "lib/pq", nil),
-		fact(inventory.KindResilience, "timeout", "5s", nil),
+		{Kind: inventory.KindResilience, Category: "timeout", Name: "5s", Detail: "http.Client.Timeout"},
 		fact(inventory.KindResilience, "retry", "backoff.Retry", nil),
 		fact(inventory.KindTelemetry, "tracing", "OpenTelemetry", nil),
 		fact(inventory.KindTelemetry, "logging", "log/slog", nil),
@@ -69,5 +69,15 @@ func TestLibraryWithNoServer(t *testing.T) {
 	inv := &inventory.Inventory{}
 	if got := rules(inv); len(got) != 0 {
 		t.Errorf("expected no gaps, got %v", got)
+	}
+}
+
+func TestServerTimeoutIsNotOutbound(t *testing.T) {
+	inv := &inventory.Inventory{Facts: []inventory.Fact{
+		fact(inventory.KindDependency, "postgres", "lib/pq", nil),
+		{Kind: inventory.KindResilience, Category: "timeout", Name: "5s", Detail: "http.Server.ReadTimeout"},
+	}}
+	if !rules(inv)["no-timeouts"] {
+		t.Error("a server timeout should not satisfy no-timeouts")
 	}
 }

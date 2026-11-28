@@ -6,6 +6,8 @@
 package gaps
 
 import (
+	"strings"
+
 	"github.com/gaurangomkar/sremap/internal/inventory"
 )
 
@@ -84,10 +86,17 @@ func noMetrics(inv *inventory.Inventory) (string, bool) {
 }
 
 func noTimeouts(inv *inventory.Inventory) (string, bool) {
-	if inv.Count(inventory.KindDependency) == 0 || hasCategory(inv, inventory.KindResilience, "timeout") {
+	if inv.Count(inventory.KindDependency) == 0 {
 		return "", false
 	}
-	return "Outbound dependencies were found but no timeouts were set anywhere. A slow dependency can hang requests.", true
+	for _, f := range inv.ByKind(inventory.KindResilience) {
+		// Server-side timeouts protect the service from slow clients, not
+		// from slow dependencies, so they do not count here.
+		if f.Category == "timeout" && !strings.HasPrefix(f.Detail, "http.Server.") {
+			return "", false
+		}
+	}
+	return "Outbound dependencies were found but no client-side timeouts were set anywhere. A slow dependency can hang requests.", true
 }
 
 func noRetry(inv *inventory.Inventory) (string, bool) {
