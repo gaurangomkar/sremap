@@ -5,8 +5,8 @@
 // anywhere") are worked out later from the combined facts, so an extractor
 // only has to care about the file in front of it.
 //
-// To add a language, implement Extractor and add it to Default in
-// registry.go. See CONTRIBUTING.md for a walkthrough.
+// To add a language, implement Extractor and add it to scan.Default in
+// internal/scan/scan.go. See CONTRIBUTING.md for a walkthrough.
 package extract
 
 import (

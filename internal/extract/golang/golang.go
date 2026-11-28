@@ -48,6 +48,9 @@ var generatedRe = regexp.MustCompile(`(?m)^// Code generated .* DO NOT EDIT\.$`)
 // IsGenerated reports whether src carries the standard generated-code header.
 func IsGenerated(src []byte) bool { return generatedRe.Match(src) }
 
+// IsGenerated lets the scanner skip generated Go files by default.
+func (*Extractor) IsGenerated(src []byte) bool { return IsGenerated(src) }
+
 func (e *Extractor) Extract(ctx context.Context, f extract.File) (extract.Result, error) {
 	fset := token.NewFileSet()
 	file, err := parser.ParseFile(fset, f.Path, f.Src, parser.ParseComments)
