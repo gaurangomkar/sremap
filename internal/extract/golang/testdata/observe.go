@@ -32,6 +32,8 @@ var (
 	queueDesc = prometheus.NewDesc(prometheus.BuildFQName(namespace, "queue", "depth"), "Items waiting.", []string{"queue"}, nil)
 
 	hits = expvar.NewInt("cache_hits")
+
+	noop = prometheus.NewGauge(prometheus.GaugeOpts{})
 )
 
 func routes(r *mux.Router, s *grpc.Server, meter metric.Meter) {

@@ -22,6 +22,15 @@ func TestMetrics(t *testing.T) {
 		t.Errorf("desc labels: %+v", q.Attrs)
 	}
 	mustFind(t, res, inventory.KindMetric, "expvar", "cache_hits")
+	prom := 0
+	for _, f := range res.Facts {
+		if f.Kind == inventory.KindMetric && f.Category == "prometheus" {
+			prom++
+		}
+	}
+	if prom != 3 {
+		t.Errorf("got %d prometheus metrics, want 3 (empty Opts are skipped)", prom)
+	}
 	o := mustFind(t, res, inventory.KindMetric, "otel", "orders.created")
 	if o.Detail != "Orders created." || o.Attrs["unit"] != "1" {
 		t.Errorf("otel metric: %+v", o)

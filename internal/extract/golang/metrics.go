@@ -114,7 +114,8 @@ func (fc *fileCtx) promMetric(c *ast.CallExpr, opts *ast.CompositeLit, typ strin
 	}
 	name := strings.Join(parts, "_")
 	if name == "" {
-		name = "{unnamed}"
+		// Empty Opts are used for no-op metrics that are never registered.
+		return
 	}
 	attrs := map[string]string{"type": typ}
 	if len(c.Args) > 1 {
