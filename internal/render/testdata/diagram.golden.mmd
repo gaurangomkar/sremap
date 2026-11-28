@@ -1,0 +1,13 @@
+graph LR
+  svc["shop"]
+  clients(("clients")) -->|"api, health, metrics"| svc
+  p0["pay"]
+  svc --> p0
+  p0 --> d0
+  p0 --> d1
+  p1["store"]
+  svc --> p1
+  p1 --> d2
+  d0[("HTTP (target from runtime config)<br/>http")]
+  d1[("payments.example.com<br/>http")]
+  d2[("lib/pq<br/>postgres")]
