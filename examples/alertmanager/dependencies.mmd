@@ -1,0 +1,36 @@
+graph LR
+  svc["alertmanager"]
+  clients(("clients")) -->|"api, debug, liveness, metrics, readiness, reload"| svc
+  p0["cli"]
+  svc --> p0
+  p0 --> d0
+  p1["eventrecorder"]
+  svc --> p1
+  p1 --> d1
+  p1 --> d0
+  p2["kafka"]
+  svc --> p2
+  p2 --> d1
+  p3["notify"]
+  svc --> p3
+  p3 --> d0
+  p3 --> d2
+  p4["notify/email"]
+  svc --> p4
+  p4 --> d3
+  p5["notify/jira"]
+  svc --> p5
+  p5 --> d2
+  p6["notify/opsgenie"]
+  svc --> p6
+  p6 --> d2
+  p7["notify/sns"]
+  svc --> p7
+  p7 --> d4
+  p7 --> d5
+  d0[("HTTP client from config<br/>http")]
+  d1[("Kafka (franz-go)<br/>kafka")]
+  d2[("HTTP (target from runtime config)<br/>http")]
+  d3[("SMTP (target from runtime config)<br/>smtp")]
+  d4[("AWS SDK v2: sns<br/>aws")]
+  d5[("AWS SDK v2: sts<br/>aws")]

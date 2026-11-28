@@ -1,0 +1,6830 @@
+{
+  "tool": "sremap",
+  "version": "main@3885cf5",
+  "service": "alertmanager",
+  "root": "alertmanager",
+  "commit": "562507728c2e0b32be4aaa14599b81bf3c107d84",
+  "repo_url": "https://github.com/prometheus/alertmanager",
+  "languages": {
+    "Go": 185
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "NOTIFY_SOCKET",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "app/systemd_linux.go",
+        "line": 56
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/alert.go",
+        "line": 17
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/alert_add.go",
+        "line": 23
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "generator-url",
+      "detail": "Set the URL of the source that generated the alert",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/alert_add.go",
+        "line": 69
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "start",
+      "detail": "Set when the alert should start. RFC3339 format 2006-01-02T15:04:05-07:00",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/alert_add.go",
+        "line": 70
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "end",
+      "detail": "Set when the alert should end. RFC3339 format 2006-01-02T15:04:05-07:00",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/alert_add.go",
+        "line": 71
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "annotation",
+      "detail": "Set an annotation to be included with the alert",
+      "attrs": {
+        "type": "StringsVar"
+      },
+      "location": {
+        "file": "cli/alert_add.go",
+        "line": 72
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/alert_query.go",
+        "line": 22
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "inhibited",
+      "detail": "Show inhibited alerts",
+      "attrs": {
+        "short": "'i'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/alert_query.go",
+        "line": 68
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "silenced",
+      "detail": "Show silenced alerts",
+      "attrs": {
+        "short": "'s'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/alert_query.go",
+        "line": 69
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "active",
+      "detail": "Show active alerts",
+      "attrs": {
+        "short": "'a'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/alert_query.go",
+        "line": 70
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "unprocessed",
+      "detail": "Show unprocessed alerts",
+      "attrs": {
+        "short": "'u'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/alert_query.go",
+        "line": 71
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "receiver",
+      "detail": "Show alerts matching receiver (Supports regex syntax)",
+      "attrs": {
+        "short": "'r'",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/alert_query.go",
+        "line": 72
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/check_config.go",
+        "line": 20
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/cluster.go",
+        "line": 20
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/config.go",
+        "line": 20
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/config/config.go",
+        "line": 19
+      },
+      "package": "cli/config",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/format/format.go",
+        "line": 20
+      },
+      "package": "cli/format",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "date.format",
+      "detail": "Format of date output",
+      "attrs": {
+        "default": "2006-01-02 15:04:05 MST",
+        "type": "String"
+      },
+      "location": {
+        "file": "cli/format/format.go",
+        "line": 32
+      },
+      "package": "cli/format",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 24
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "verbose",
+      "detail": "Verbose running information",
+      "attrs": {
+        "short": "'v'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 153
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "alertmanager.url",
+      "detail": "Alertmanager to talk to",
+      "attrs": {
+        "type": "URLVar"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 154
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "output",
+      "detail": "Output formatter (simple, extended, json)",
+      "attrs": {
+        "default": "simple",
+        "short": "'o'",
+        "type": "EnumVar"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 155
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "timeout",
+      "detail": "Timeout for the executed command",
+      "attrs": {
+        "default": "30s",
+        "type": "DurationVar"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 156
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "http.config.file",
+      "detail": "HTTP client configuration file for amtool to connect to Alertmanager.",
+      "attrs": {
+        "type": "ExistingFileVar"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 157
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "version-check",
+      "detail": "Check alertmanager version. Use --no-version-check to disable.",
+      "attrs": {
+        "default": "true",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 158
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "enable-feature",
+      "detail": "{fmt.Sprintf(\"Experimental features to enable, comma separated. Valid options: %s\", strings.Join(f...}",
+      "attrs": {
+        "default": "",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 159
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "XDG_CONFIG_DIRS",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "cli/root_others.go",
+        "line": 30
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/routing.go",
+        "line": 21
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "config.file",
+      "detail": "Config file to be tested.",
+      "location": {
+        "file": "cli/routing.go",
+        "line": 56
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/silence.go",
+        "line": 17
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 24
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "author",
+      "detail": "Username for CreatedBy field",
+      "attrs": {
+        "default": "{username()}",
+        "short": "'a'",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 82
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "require-comment",
+      "detail": "Require comment to be set",
+      "attrs": {
+        "default": "true",
+        "hidden": "true",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 83
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "duration",
+      "detail": "Duration of silence",
+      "attrs": {
+        "default": "1h",
+        "short": "'d'",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 84
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "start",
+      "detail": "Set when the silence should start. RFC3339 format 2006-01-02T15:04:05-07:00",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 85
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "end",
+      "detail": "Set when the silence should end (overwrites duration). RFC3339 format 2006-01-02T15:04:05-07:00",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 86
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "comment",
+      "detail": "A comment to help describe the silence",
+      "attrs": {
+        "short": "'c'",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 87
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "annotation",
+      "detail": "Set an annotation to be included with the silence",
+      "attrs": {
+        "type": "StringsVar"
+      },
+      "location": {
+        "file": "cli/silence_add.go",
+        "line": 89
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/silence_expire.go",
+        "line": 20
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/silence_import.go",
+        "line": 24
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "force",
+      "detail": "Force adding new silences even if it already exists",
+      "attrs": {
+        "short": "'f'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/silence_import.go",
+        "line": 54
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "worker",
+      "detail": "Number of concurrent workers to use for import",
+      "attrs": {
+        "default": "8",
+        "short": "'w'",
+        "type": "IntVar"
+      },
+      "location": {
+        "file": "cli/silence_import.go",
+        "line": 55
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/silence_query.go",
+        "line": 23
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "expired",
+      "detail": "Show expired silences instead of active",
+      "attrs": {
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/silence_query.go",
+        "line": 88
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "quiet",
+      "detail": "Only show silence ids",
+      "attrs": {
+        "short": "'q'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/silence_query.go",
+        "line": 89
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "created-by",
+      "detail": "Show silences that belong to this creator",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_query.go",
+        "line": 90
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "id",
+      "detail": "Get a single silence by its ID",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_query.go",
+        "line": 91
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "within",
+      "detail": "Show silences that will expire or have expired within a duration",
+      "attrs": {
+        "type": "DurationVar"
+      },
+      "location": {
+        "file": "cli/silence_query.go",
+        "line": 93
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/silence_update.go",
+        "line": 22
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "quiet",
+      "detail": "Only show silence ids",
+      "attrs": {
+        "short": "'q'",
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/silence_update.go",
+        "line": 45
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "duration",
+      "detail": "Duration of silence",
+      "attrs": {
+        "short": "'d'",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_update.go",
+        "line": 46
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "start",
+      "detail": "Set when the silence should start. RFC3339 format 2006-01-02T15:04:05-07:00",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_update.go",
+        "line": 47
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "end",
+      "detail": "Set when the silence should end (overwrites duration). RFC3339 format 2006-01-02T15:04:05-07:00",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_update.go",
+        "line": 48
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "comment",
+      "detail": "A comment to help describe the silence",
+      "attrs": {
+        "short": "'c'",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/silence_update.go",
+        "line": 49
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/template.go",
+        "line": 17
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/template_render.go",
+        "line": 24
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "template.glob",
+      "detail": "Glob of paths that will be expanded and used for rendering.",
+      "attrs": {
+        "required": "true",
+        "type": "StringsVar"
+      },
+      "location": {
+        "file": "cli/template_render.go",
+        "line": 102
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "template.text",
+      "detail": "The template that will be rendered.",
+      "attrs": {
+        "required": "true",
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/template_render.go",
+        "line": 103
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "template.type",
+      "detail": "The type of the template. Can be either text (default) or html.",
+      "attrs": {
+        "type": "EnumVar"
+      },
+      "location": {
+        "file": "cli/template_render.go",
+        "line": 104
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "template.data",
+      "detail": "Full path to a file which contains the data of the alert(-s) with which the --template.text will be rendered. Must be in JSON. File must be formatted according to the following layout: https://pkg.go.dev/github.com/prometheus/alertmanager/template#Data. If none has been specified then a predefined, simple alert will be used for rendering.",
+      "attrs": {
+        "type": "FileVar"
+      },
+      "location": {
+        "file": "cli/template_render.go",
+        "line": 105
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/test_routing.go",
+        "line": 22
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "verify.receivers",
+      "detail": "Checks if specified receivers matches resolved receivers. The command fails if the labelset does not route to the specified receivers.",
+      "attrs": {
+        "type": "StringVar"
+      },
+      "location": {
+        "file": "cli/test_routing.go",
+        "line": 48
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "tree",
+      "detail": "Prints out matching routes tree.",
+      "attrs": {
+        "type": "BoolVar"
+      },
+      "location": {
+        "file": "cli/test_routing.go",
+        "line": 49
+      },
+      "package": "cli",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/utils.go",
+        "line": 23
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "kingpin",
+      "detail": "github.com/alecthomas/kingpin/v2",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 26
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DEBUG",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 47
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "config.file",
+      "detail": "Alertmanager configuration file name.",
+      "attrs": {
+        "default": "alertmanager.yml",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 53
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "storage.path",
+      "detail": "Base path for data storage.",
+      "attrs": {
+        "default": "data/",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 54
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "data.retention",
+      "detail": "How long to keep data for.",
+      "attrs": {
+        "default": "120h",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 55
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "data.maintenance-interval",
+      "detail": "Interval between garbage collection and snapshotting to disk of the silences and the notification logs.",
+      "attrs": {
+        "default": "15m",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 56
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "silences.max-silences",
+      "detail": "Maximum number of silences, including expired silences. If negative or zero, no limit is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 57
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "silences.max-silence-size-bytes",
+      "detail": "Maximum silence size in bytes. If negative or zero, no limit is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 58
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "log.silences",
+      "detail": "Enable logging silences. If it is enabled, the status change of silence will be logged",
+      "attrs": {
+        "type": "Bool"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 59
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "alerts.gc-interval",
+      "detail": "Interval between alert GC.",
+      "attrs": {
+        "default": "30m",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 60
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "alerts.per-alertname-limit",
+      "detail": "Maximum number of alerts per alertname. If negative or zero, no limit is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 61
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "dispatch.maintenance-interval",
+      "detail": "Interval between maintenance of aggregation groups in the dispatcher.",
+      "attrs": {
+        "default": "30s",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 62
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "dispatch.start-delay",
+      "detail": "Minimum amount of time to wait before dispatching alerts. This option should be synced with value of --rules.alert.resend-delay on Prometheus.",
+      "attrs": {
+        "default": "0s",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 63
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "web.external-url",
+      "detail": "The URL under which Alertmanager is externally reachable (for example, if Alertmanager is served via a reverse proxy). Used for generating relative and absolute links back to Alertmanager itself. If the URL has a path portion, it will be used to prefix all HTTP endpoints served by Alertmanager. If omitted, relevant URL components will be derived automatically.",
+      "attrs": {
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 66
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "web.route-prefix",
+      "detail": "Prefix for the internal routes of web endpoints. Defaults to path of --web.external-url.",
+      "attrs": {
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 67
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "web.cors.origin",
+      "detail": "Regex for CORS origin. It is fully anchored, so it must match the whole origin including scheme and port, and dots must be escaped. Browser pages from matching origins may call the API. Example: 'https?://(domain1|domain2)\\.com'. If empty, no CORS headers are sent.",
+      "attrs": {
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 68
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "web.get-concurrency",
+      "detail": "Maximum number of GET requests processed concurrently. If negative or zero, the limit is GOMAXPROC or 8, whichever is larger.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 69
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "web.timeout",
+      "detail": "Timeout for HTTP requests. If negative or zero, no timeout is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 70
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.unary-concurrency",
+      "detail": "[EXPERIMENTAL] Maximum number of Connect unary RPCs processed concurrently. If negative or zero, the limit uses --web.get-concurrency.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 71
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.stream-concurrency",
+      "detail": "[EXPERIMENTAL] Maximum number of Connect streams processed concurrently. If negative or zero, the limit uses --web.get-concurrency.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 72
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.unary-timeout",
+      "detail": "[EXPERIMENTAL] Timeout for Connect unary RPCs, including request reads. Zero uses --web.timeout. A negative value disables the Connect unary timeout.",
+      "attrs": {
+        "default": "0",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 73
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.stream-idle-timeout",
+      "detail": "[EXPERIMENTAL] Maximum time between messages on a Connect stream. If zero or negative, no idle timeout is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 74
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.stream-lifetime",
+      "detail": "[EXPERIMENTAL] Maximum lifetime of a Connect stream. If zero or negative, no lifetime limit is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 75
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.read-max-bytes",
+      "detail": "[EXPERIMENTAL] Maximum size of each incoming Connect protobuf message. If zero or negative, no limit is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 76
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.send-max-bytes",
+      "detail": "[EXPERIMENTAL] Maximum size of each outgoing Connect protobuf message. If zero or negative, no limit is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Int"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 77
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "api.connect.max-request-body-bytes",
+      "detail": "[EXPERIMENTAL] Maximum wire size of a Connect unary request body. If zero or negative, no limit is set.",
+      "attrs": {
+        "default": "0",
+        "type": "Int64"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 78
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "auto-gomemlimit",
+      "detail": "Automatically set GOMEMLIMIT to match Linux container or system memory limit",
+      "attrs": {
+        "default": "false",
+        "type": "Bool"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 80
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "auto-gomemlimit.ratio",
+      "detail": "The ratio of reserved GOMEMLIMIT memory to the detected maximum container or system memory.",
+      "attrs": {
+        "default": "0.9",
+        "type": "Float64"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 82
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "auto-gomemlimit.refresh-interval",
+      "detail": "Interval at which to re-detect the container or system memory limit and update GOMEMLIMIT accordingly. Useful when the limit can change at runtime, e.g. with a Vertical Pod Autoscaler. Set to 0 to detect the limit only once at startup. Note that a downward change in the limit can cause a temporary increase in garbage collection activity. Only used when --auto-gomemlimit is set.",
+      "attrs": {
+        "default": "0s",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 84
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.listen-address",
+      "detail": "Listen address for cluster. Set to empty string to disable HA mode.",
+      "attrs": {
+        "default": "{app.DefaultClusterAddr}",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 87
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.advertise-address",
+      "detail": "Explicit address to advertise in cluster.",
+      "attrs": {
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 89
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.peer-name",
+      "detail": "Explicit name of the peer, rather than generating a random one",
+      "attrs": {
+        "default": "",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 90
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.peer",
+      "detail": "Initial peers (may be repeated).",
+      "attrs": {
+        "type": "Strings"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 91
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.peer-timeout",
+      "detail": "Time to wait between peers to send notifications.",
+      "attrs": {
+        "default": "15s",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 92
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.peers-resolve-timeout",
+      "detail": "Time to resolve peers.",
+      "attrs": {
+        "default": "{cluster.DefaultResolvePeersTimeout.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 93
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.gossip-interval",
+      "detail": "Interval between sending gossip messages. By lowering this value (more frequent) gossip messages are propagated across the cluster more quickly at the expense of increased bandwidth.",
+      "attrs": {
+        "default": "{cluster.DefaultGossipInterval.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 94
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.pushpull-interval",
+      "detail": "Interval for gossip state syncs. Setting this interval lower (more frequent) will increase convergence speeds across larger clusters at the expense of increased bandwidth usage.",
+      "attrs": {
+        "default": "{cluster.DefaultPushPullInterval.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 95
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.tcp-timeout",
+      "detail": "Timeout for establishing a stream connection with a remote node for a full state sync, and for stream read and write operations.",
+      "attrs": {
+        "default": "{cluster.DefaultTCPTimeout.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 96
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.probe-timeout",
+      "detail": "Timeout to wait for an ack from a probed node before assuming it is unhealthy. This should be set to 99-percentile of RTT (round-trip time) on your network.",
+      "attrs": {
+        "default": "{cluster.DefaultProbeTimeout.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 97
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.probe-interval",
+      "detail": "Interval between random node probes. Setting this lower (more frequent) will cause the cluster to detect failed nodes more quickly at the expense of increased bandwidth usage.",
+      "attrs": {
+        "default": "{cluster.DefaultProbeInterval.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 98
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.settle-timeout",
+      "detail": "Maximum time to wait for cluster connections to settle before evaluating notifications.",
+      "attrs": {
+        "default": "{cluster.DefaultPushPullInterval.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 99
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.reconnect-interval",
+      "detail": "Interval between attempting to reconnect to lost peers.",
+      "attrs": {
+        "default": "{cluster.DefaultReconnectInterval.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 100
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.reconnect-timeout",
+      "detail": "Length of time to attempt to reconnect to a lost peer.",
+      "attrs": {
+        "default": "{cluster.DefaultReconnectTimeout.String()}",
+        "type": "Duration"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 101
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.tls-config",
+      "detail": "[EXPERIMENTAL] Path to config yaml file that can enable mutual TLS within the gossip protocol.",
+      "attrs": {
+        "default": "",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 102
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.allow-insecure-public-advertise-address-discovery",
+      "detail": "[EXPERIMENTAL] Allow alertmanager to discover and listen on a public IP address.",
+      "attrs": {
+        "type": "Bool"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 103
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "cluster.label",
+      "detail": "The cluster label is an optional string to include on each packet and stream. It uniquely identifies the cluster and prevents cross-communication issues when sending gossip messages.",
+      "attrs": {
+        "default": "",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 104
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "enable-feature",
+      "detail": "{fmt.Sprintf(\"Comma-separated experimental features to enable. Valid options: %s\", strings.Join(fe...}",
+      "attrs": {
+        "default": "",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 105
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "NOTIFY_SOCKET",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 233
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "AWS_CA_BUNDLE",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "notify/sns/sns.go",
+        "line": 77
+      },
+      "package": "notify/sns",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ZONEINFO",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "timeinterval/timeinterval.go",
+        "line": 228
+      },
+      "package": "timeinterval",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "HTTP client from config",
+      "detail": "config.NewClientFromConfig",
+      "attrs": {
+        "call": "config.NewClientFromConfig"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 121
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "Kafka (franz-go)",
+      "detail": "github.com/twmb/franz-go/pkg/kgo",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/kafka.go",
+        "line": 27
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "HTTP client from config",
+      "detail": "config.NewClientFromConfig",
+      "attrs": {
+        "call": "config.NewClientFromConfig"
+      },
+      "location": {
+        "file": "eventrecorder/webhook.go",
+        "line": 219
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "Kafka (franz-go)",
+      "detail": "github.com/twmb/franz-go/pkg/kgo",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "kafka/client.go",
+        "line": 22
+      },
+      "package": "kafka",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "Kafka (franz-go)",
+      "detail": "github.com/twmb/franz-go/plugin/kslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "kafka/client.go",
+        "line": 23
+      },
+      "package": "kafka",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "smtp",
+      "name": "{n.conf.Smarthost.Host}",
+      "detail": "smtp.NewClient",
+      "attrs": {
+        "call": "smtp.NewClient",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "notify/email/email.go",
+        "line": 164
+      },
+      "package": "notify/email",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{path}",
+      "detail": "http.NewRequestWithContext",
+      "attrs": {
+        "call": "http.NewRequestWithContext",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "notify/jira/jira.go",
+        "line": 407
+      },
+      "package": "notify/jira",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{resolvedEndpointURL.String()}",
+      "detail": "http.NewRequest",
+      "attrs": {
+        "call": "http.NewRequest",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "notify/opsgenie/opsgenie.go",
+        "line": 175
+      },
+      "package": "notify/opsgenie",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{createEndpointURL.String()}",
+      "detail": "http.NewRequest",
+      "attrs": {
+        "call": "http.NewRequest",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "notify/opsgenie/opsgenie.go",
+        "line": 236
+      },
+      "package": "notify/opsgenie",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{updateMessageEndpointURL.String()}",
+      "detail": "http.NewRequest",
+      "attrs": {
+        "call": "http.NewRequest",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "notify/opsgenie/opsgenie.go",
+        "line": 255
+      },
+      "package": "notify/opsgenie",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{updateDescriptionEndpointURL.String()}",
+      "detail": "http.NewRequest",
+      "attrs": {
+        "call": "http.NewRequest",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "notify/opsgenie/opsgenie.go",
+        "line": 274
+      },
+      "package": "notify/opsgenie",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "aws",
+      "name": "AWS SDK v2: sns",
+      "detail": "github.com/aws/aws-sdk-go-v2/service/sns",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/sns/sns.go",
+        "line": 30
+      },
+      "package": "notify/sns",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "aws",
+      "name": "AWS SDK v2: sns",
+      "detail": "github.com/aws/aws-sdk-go-v2/service/sns/types",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/sns/sns.go",
+        "line": 31
+      },
+      "package": "notify/sns",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "aws",
+      "name": "AWS SDK v2: sts",
+      "detail": "github.com/aws/aws-sdk-go-v2/service/sts",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/sns/sns.go",
+        "line": 32
+      },
+      "package": "notify/sns",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "aws",
+      "name": "AWS SDK v2: sts",
+      "detail": "github.com/aws/aws-sdk-go-v2/service/sts/types",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/sns/sns.go",
+        "line": 33
+      },
+      "package": "notify/sns",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "HTTP client from config",
+      "detail": "config.NewClientFromConfig",
+      "attrs": {
+        "call": "config.NewClientFromConfig"
+      },
+      "location": {
+        "file": "notify/util.go",
+        "line": 48
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{url}",
+      "detail": "http.NewRequest",
+      "attrs": {
+        "call": "http.NewRequest",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "notify/util.go",
+        "line": 86
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/",
+      "detail": "/",
+      "attrs": {
+        "register": "Handle",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 260
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "{apiPrefix}/api/v1/",
+      "detail": "{apiPrefix}/api/v1/",
+      "attrs": {
+        "register": "Handle",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 276
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "{apiPrefix}/api/v2/",
+      "detail": "{apiPrefix}/api/v2/",
+      "attrs": {
+        "register": "Handle",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 291
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "{apiPrefix}/api/",
+      "detail": "{apiPrefix}/api/",
+      "attrs": {
+        "register": "Handle",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 309
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/status",
+      "detail": "GET /status",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 36
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/receivers",
+      "detail": "GET /receivers",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 37
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/alerts",
+      "detail": "GET /alerts",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 39
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/alerts",
+      "detail": "POST /alerts",
+      "attrs": {
+        "method": "POST",
+        "register": "Post",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 40
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/silences",
+      "detail": "GET /silences",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 42
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/silences",
+      "detail": "POST /silences",
+      "attrs": {
+        "method": "POST",
+        "register": "Post",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 43
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/silence/:sid",
+      "detail": "GET /silence/:sid",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 44
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/silence/:sid",
+      "detail": "DELETE /silence/:sid",
+      "attrs": {
+        "method": "DELETE",
+        "register": "Del",
+        "role": "api"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 45
+      },
+      "package": "api",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/",
+      "detail": "GET /",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "app/app.go",
+        "line": 516
+      },
+      "package": "app",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "debug",
+      "name": "/debug/pprof/",
+      "detail": "registered on http.DefaultServeMux by importing net/http/pprof",
+      "attrs": {
+        "role": "debug"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 19
+      },
+      "package": "httpserver",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/metrics",
+      "detail": "GET /metrics",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 29
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "metrics",
+      "name": "promhttp.Handler",
+      "detail": "Prometheus metrics handler",
+      "attrs": {
+        "role": "metrics"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 29
+      },
+      "package": "httpserver",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/-/reload",
+      "detail": "POST /-/reload",
+      "attrs": {
+        "method": "POST",
+        "register": "Post",
+        "role": "reload"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 31
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/-/healthy",
+      "detail": "GET /-/healthy",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "liveness"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 51
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/-/healthy",
+      "detail": "HEAD /-/healthy",
+      "attrs": {
+        "method": "HEAD",
+        "register": "Head",
+        "role": "liveness"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 55
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/-/ready",
+      "detail": "GET /-/ready",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "readiness"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 58
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/-/ready",
+      "detail": "HEAD /-/ready",
+      "attrs": {
+        "method": "HEAD",
+        "register": "Head",
+        "role": "readiness"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 62
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/debug/*subpath",
+      "detail": "GET /debug/*subpath",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "debug"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 75
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/debug/*subpath",
+      "detail": "POST /debug/*subpath",
+      "attrs": {
+        "method": "POST",
+        "register": "Post",
+        "role": "debug"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 76
+      },
+      "package": "httpserver",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/",
+      "detail": "GET /",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "ui/web.go",
+        "line": 204
+      },
+      "package": "ui",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/favicon.ico",
+      "detail": "GET /favicon.ico",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "ui/web.go",
+        "line": 208
+      },
+      "package": "ui",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/assets/*path",
+      "detail": "GET /assets/*path",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "ui/web.go",
+        "line": 212
+      },
+      "package": "ui",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/ui",
+      "detail": "GET /ui",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "ui/web.go",
+        "line": 216
+      },
+      "package": "ui",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/ui/",
+      "detail": "GET /ui/",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "ui/web.go",
+        "line": 220
+      },
+      "package": "ui",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/ui/assets/*path",
+      "detail": "GET /ui/assets/*path",
+      "attrs": {
+        "method": "GET",
+        "register": "Get",
+        "role": "api"
+      },
+      "location": {
+        "file": "ui/web.go",
+        "line": 224
+      },
+      "package": "ui",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "main",
+      "name": "cmd/alertmanager",
+      "detail": "func main",
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 41
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "main",
+      "name": "cmd/amtool",
+      "detail": "func main",
+      "location": {
+        "file": "cmd/amtool/main.go",
+        "line": 18
+      },
+      "package": "cmd/amtool",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "exporter-toolkit web server",
+      "detail": "web.Serve",
+      "attrs": {
+        "call": "web.Serve"
+      },
+      "location": {
+        "file": "app/lifecycle.go",
+        "line": 70
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "listener",
+      "category": "tcp",
+      "name": "{address}",
+      "detail": "net.Listen",
+      "attrs": {
+        "call": "net.Listen",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "app/listen.go",
+        "line": 123
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_http_requests_in_flight",
+      "detail": "Current number of HTTP requests being processed.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 207
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_http_concurrency_limit_exceeded_total",
+      "detail": "Total number of times an HTTP request failed because the concurrency limit was reached.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 212
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_api_connect_unary_requests_in_flight",
+      "detail": "Current number of admitted Connect API unary RPCs.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 157
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_api_connect_unary_concurrency_limit_exceeded_total",
+      "detail": "Total number of Connect API unary RPCs rejected because the concurrency limit was reached.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 161
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_api_connect_unary_request_duration_seconds",
+      "detail": "Duration of Connect API unary RPCs.",
+      "attrs": {
+        "buckets": "prometheus.DefBuckets",
+        "labels": "{outcomeLabels}",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 165
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_api_connect_unary_deadline_exceeded_total",
+      "detail": "Total number of Connect API unary RPCs whose configured server timeout expired, independent of the final RPC outcome.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 170
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_api_connect_stream_requests_in_flight",
+      "detail": "Current number of admitted Connect API streams.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 174
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_api_connect_stream_concurrency_limit_exceeded_total",
+      "detail": "Total number of Connect API streams rejected because the concurrency limit was reached.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 178
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_api_connect_stream_lifetime_seconds",
+      "detail": "Lifetime of Connect API streams.",
+      "attrs": {
+        "buckets": "prometheus.ExponentialBuckets(1, 2, 14)",
+        "labels": "{outcomeLabels}",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 182
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_alerts_received_total",
+      "detail": "The total number of received alerts.",
+      "attrs": {
+        "labels": "status",
+        "type": "counter"
+      },
+      "location": {
+        "file": "api/metrics/metrics.go",
+        "line": 34
+      },
+      "package": "api/metrics",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_alerts_invalid_total",
+      "detail": "The total number of received alerts that were invalid.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "api/metrics/metrics.go",
+        "line": 39
+      },
+      "package": "api/metrics",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_http_request_duration_seconds",
+      "detail": "Histogram of latencies for HTTP requests.",
+      "attrs": {
+        "buckets": "prometheus.DefBuckets",
+        "labels": "handler,method,code",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 43
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_http_response_size_bytes",
+      "detail": "Histogram of response size for HTTP requests.",
+      "attrs": {
+        "buckets": "prometheus.ExponentialBuckets(100, 10, 7)",
+        "labels": "handler,method",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 54
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_enabled",
+      "detail": "Indicates whether the clustering is enabled or not.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 62
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_receivers",
+      "detail": "Number of configured receivers.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 68
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_integrations",
+      "detail": "Number of configured integrations.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 74
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_inhibition_rules",
+      "detail": "Number of configured inhibition rules.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 80
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_oversized_gossip_message_failure_total",
+      "detail": "Number of oversized gossip message sends that failed.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/channel.go",
+        "line": 60
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_oversized_gossip_message_sent_total",
+      "detail": "Number of oversized gossip message sent.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/channel.go",
+        "line": 65
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_oversized_gossip_message_dropped_total",
+      "detail": "Number of oversized gossip messages that were dropped due to a full message queue.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/channel.go",
+        "line": 70
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_oversize_gossip_message_duration_seconds",
+      "detail": "Duration of oversized gossip message requests.",
+      "attrs": {
+        "buckets": "prometheus.DefBuckets",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "cluster/channel.go",
+        "line": 75
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_peer_info",
+      "detail": "A metric with a constant '1' value labeled by peer name.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 345
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_failed_peers",
+      "detail": "Number indicating the current number of failed peers in the cluster.",
+      "attrs": {
+        "labels": "{func() float64 { p.peerLock.RLock() defer p.peerLock.RUnlock() return float64(len(p.failedPeers)) }}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 353
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_reconnections_failed_total",
+      "detail": "A counter of the number of failed cluster peer reconnection attempts.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 362
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_reconnections_total",
+      "detail": "A counter of the number of cluster peer reconnections.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 367
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_refresh_join_failed_total",
+      "detail": "A counter of the number of failed cluster peer joined attempts via refresh.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 372
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_refresh_join_total",
+      "detail": "A counter of the number of cluster peer joined via refresh.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 376
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_peers_left_total",
+      "detail": "A counter of the number of peers that have left.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 381
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_peers_update_total",
+      "detail": "A counter of the number of peers that have updated metadata.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 385
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_peers_joined_total",
+      "detail": "A counter of the number of peers that have joined.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 389
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_messages_received_total",
+      "detail": "Total number of cluster messages received.",
+      "attrs": {
+        "labels": "msg_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 58
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_messages_received_size_total",
+      "detail": "Total size of cluster messages received.",
+      "attrs": {
+        "labels": "msg_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 62
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_messages_sent_total",
+      "detail": "Total number of cluster messages sent.",
+      "attrs": {
+        "labels": "msg_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 66
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_messages_sent_size_total",
+      "detail": "Total size of cluster messages sent.",
+      "attrs": {
+        "labels": "msg_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 70
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_messages_pruned_total",
+      "detail": "Total number of cluster messages pruned.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 74
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_members",
+      "detail": "Number indicating current number of members in cluster.",
+      "attrs": {
+        "labels": "{func() float64 { return float64(p.ClusterSize()) }}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 78
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_peer_position",
+      "detail": "Position the Alertmanager instance believes it's in. The position determines a peer's behavior in the cluster.",
+      "attrs": {
+        "labels": "{func() float64 { return float64(p.Position()) }}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 84
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_health_score",
+      "detail": "Health score of the cluster. Lower values are better and zero means 'totally healthy'.",
+      "attrs": {
+        "labels": "{func() float64 { return float64(p.mlist.GetHealthScore()) }}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 90
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_messages_queued",
+      "detail": "Number of cluster messages which are queued.",
+      "attrs": {
+        "labels": "{func() float64 { return float64(bcast.NumQueued()) }}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 96
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_alive_messages_total",
+      "detail": "Total number of received alive messages.",
+      "attrs": {
+        "labels": "peer",
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 102
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_pings_seconds",
+      "detail": "Histogram of latencies for ping messages.",
+      "attrs": {
+        "buckets": "[]float64{.005, .01, .025, .05, .1, .25, .5}",
+        "labels": "peer",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 107
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_cluster_peer_name_conflicts_total",
+      "detail": "Total number of times memberlist has noticed conflicting peer names",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 116
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_tls_transport_packet_bytes_sent_total",
+      "detail": "The number of packet bytes sent to outgoing connections (excluding internal metadata).",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 297
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_tls_transport_packet_bytes_received_total",
+      "detail": "The number of packet bytes received from incoming connections (excluding internal metadata).",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 305
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_tls_transport_stream_connections_sent_total",
+      "detail": "The number of stream connections sent.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 313
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_tls_transport_stream_connections_received_total",
+      "detail": "The number of stream connections received.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 322
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_tls_transport_read_errors_total",
+      "detail": "The number of errors encountered while reading from incoming connections.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 330
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_tls_transport_write_errors_total",
+      "detail": "The number of errors encountered while writing to outgoing connections.",
+      "attrs": {
+        "labels": "connection_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 338
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_config_hash",
+      "detail": "Hash of the currently loaded alertmanager configuration. Note that this is not a cryptographically strong hash.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "config/coordinator.go",
+        "line": 58
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_config_last_reload_successful",
+      "detail": "Whether the last configuration reload attempt was successful.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "config/coordinator.go",
+        "line": 62
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_config_last_reload_success_timestamp_seconds",
+      "detail": "Timestamp of the last successful configuration reload.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "config/coordinator.go",
+        "line": 66
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_alerts",
+      "detail": "How many alerts by state.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "collector"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 65
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_dispatcher_aggregation_groups",
+      "detail": "Number of active aggregation groups",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 75
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_dispatcher_alert_processing_duration_seconds",
+      "detail": "Summary of latencies for the processing of alerts.",
+      "attrs": {
+        "type": "summary"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 81
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_dispatcher_aggregation_group_limit_reached_total",
+      "detail": "Number of times when dispatcher failed to create new aggregation group due to limit.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 87
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_dispatcher_aggregation_group_creation_retries_total",
+      "detail": "Number of CAS retries while creating aggregation groups under contention.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 93
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_dispatcher_aggregation_group_creation_given_up_total",
+      "detail": "Number of alerts dropped because aggregation group creation exceeded the retry limit.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 99
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_events_recorded_total",
+      "detail": "The total number of events recorded by the event recorder.",
+      "attrs": {
+        "labels": "event_type,output,result",
+        "type": "counter"
+      },
+      "location": {
+        "file": "eventrecorder/metrics.go",
+        "line": 35
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_event_recorder_bytes_written_total",
+      "detail": "The total number of bytes written to the event recorder.",
+      "attrs": {
+        "labels": "event_type,output",
+        "type": "counter"
+      },
+      "location": {
+        "file": "eventrecorder/metrics.go",
+        "line": 40
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_events_dropped_total",
+      "detail": "The total number of events dropped due to a full queue.",
+      "attrs": {
+        "labels": "event_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "eventrecorder/metrics.go",
+        "line": 45
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_event_serialize_errors_total",
+      "detail": "The total number of events that failed to serialize.",
+      "attrs": {
+        "labels": "event_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "eventrecorder/metrics.go",
+        "line": 50
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_event_output_drops_total",
+      "detail": "The total number of events dropped by an output due to a full local buffer.",
+      "attrs": {
+        "labels": "output",
+        "type": "counter"
+      },
+      "location": {
+        "file": "eventrecorder/metrics.go",
+        "line": 59
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_event_kafka_produce_errors_total",
+      "detail": "The total number of Kafka produce attempts that failed.",
+      "attrs": {
+        "labels": "output,error_type",
+        "type": "counter"
+      },
+      "location": {
+        "file": "eventrecorder/metrics.go",
+        "line": 64
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_event_recorder_queue_length",
+      "detail": "Current number of events waiting in the event recorder write queue.",
+      "attrs": {
+        "labels": "{func() float64 { return float64(len(core.events)) }}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "eventrecorder/recorder.go",
+        "line": 155
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_gc_duration_seconds",
+      "detail": "Duration of the last notification log garbage collection cycle.",
+      "attrs": {
+        "type": "summary"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 206
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_snapshot_duration_seconds",
+      "detail": "Duration of the last notification log snapshot.",
+      "attrs": {
+        "type": "summary"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 211
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_snapshot_size_bytes",
+      "detail": "Size of the last notification log snapshot in bytes.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 216
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_maintenance_total",
+      "detail": "How many maintenances were executed for the notification log.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 220
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_maintenance_errors_total",
+      "detail": "How many maintenances were executed for the notification log that failed.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 224
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_queries_total",
+      "detail": "Number of notification log queries were received.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 228
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_query_errors_total",
+      "detail": "Number notification log received queries that failed.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 232
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_query_duration_seconds",
+      "detail": "Duration of notification log query evaluation.",
+      "attrs": {
+        "buckets": "prometheus.DefBuckets",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 236
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_nflog_gossip_messages_propagated_total",
+      "detail": "Number of received gossip messages that have been further gossiped.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 244
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_notifications_total",
+      "detail": "The total number of attempted notifications.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 43
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_notifications_failed_total",
+      "detail": "The total number of failed notifications.",
+      "attrs": {
+        "labels": "{append(labels, \"reason\")}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 48
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_notification_requests_total",
+      "detail": "The total number of attempted notification requests.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 53
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_notification_requests_failed_total",
+      "detail": "The total number of failed notification requests.",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 58
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_notifications_suppressed_total",
+      "detail": "The total number of notifications suppressed for being silenced, inhibited, outside of active time intervals or within muted time intervals.",
+      "attrs": {
+        "labels": "reason",
+        "type": "counter"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 63
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_notification_latency_seconds",
+      "detail": "The latency of notifications in seconds.",
+      "attrs": {
+        "buckets": "[]float64{1, 5, 10, 15, 20}",
+        "labels": "{labels}",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 68
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_alerts_per_alert_limit",
+      "detail": "Current limit on number of alerts per alert name",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 88
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_alerts_limited_total",
+      "detail": "Total number of alerts that were dropped due to per alert name limit",
+      "attrs": {
+        "labels": "{labels}",
+        "type": "counter"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 97
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_alerts_subscriber_channel_writes_total",
+      "detail": "Number of times alerts were written to subscriber channels",
+      "attrs": {
+        "labels": "subscriber",
+        "type": "counter"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 105
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences",
+      "detail": "How many silences by state.",
+      "attrs": {
+        "labels": "{func() float64 { count, err := s.CountState(context.Background(), st) if err != nil { s.logger.Er...}",
+        "type": "gauge"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 48
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_gc_duration_seconds",
+      "detail": "Duration of the last silence garbage collection cycle.",
+      "attrs": {
+        "type": "summary"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 67
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_gc_errors_total",
+      "detail": "How many silence GC errors were encountered.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 72
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_snapshot_duration_seconds",
+      "detail": "Duration of the last silence snapshot.",
+      "attrs": {
+        "type": "summary"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 76
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_snapshot_size_bytes",
+      "detail": "Size of the last silence snapshot in bytes.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 81
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_maintenance_total",
+      "detail": "How many maintenances were executed for silences.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 85
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_maintenance_errors_total",
+      "detail": "How many maintenances were executed for silences that failed.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 89
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_matcher_compile_errors_total",
+      "detail": "How many silence matcher compilations failed.",
+      "attrs": {
+        "labels": "stage",
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 93
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_queries_total",
+      "detail": "How many silence queries were received.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 102
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_query_errors_total",
+      "detail": "How many silence received queries did not succeed.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 106
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_query_duration_seconds",
+      "detail": "Duration of silence query evaluation.",
+      "attrs": {
+        "buckets": "prometheus.DefBuckets",
+        "type": "histogram"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 110
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_query_silences_scanned_total",
+      "detail": "How many silences were scanned during query evaluation.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 118
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_query_silences_skipped_total",
+      "detail": "How many silences were skipped during query evaluation using the version index.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 122
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_gossip_messages_propagated_total",
+      "detail": "Number of received gossip messages that have been further gossiped.",
+      "attrs": {
+        "type": "counter"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 126
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_state_size",
+      "detail": "The number of silences in the state map.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 134
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_matcher_index_size",
+      "detail": "The number of entries in the matcher cache index.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 138
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "alertmanager_silences_version_index_size",
+      "detail": "The number of entries in the version index.",
+      "attrs": {
+        "type": "gauge"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 142
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "i.unaryTimeout",
+      "detail": "context.WithTimeoutCause",
+      "attrs": {
+        "call": "context.WithTimeoutCause"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 592
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "opts.SettleTimeout",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "app/app.go",
+        "line": 346
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "10 * time.Second",
+      "detail": "http.Server.ReadHeaderTimeout",
+      "attrs": {
+        "field": "ReadHeaderTimeout"
+      },
+      "location": {
+        "file": "app/app.go",
+        "line": 536
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "6 * time.Minute",
+      "detail": "http.Server.IdleTimeout",
+      "attrs": {
+        "field": "IdleTimeout"
+      },
+      "location": {
+        "file": "app/app.go",
+        "line": 539
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "shutdownTimeout",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "app/lifecycle.go",
+        "line": 230
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "timeout",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "cli/utils.go",
+        "line": 109
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "resolveTimeout",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 174
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "p.resolvePeersTimeout",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 451
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "timeout",
+      "detail": "net.Dialer.Timeout",
+      "attrs": {
+        "field": "Timeout"
+      },
+      "location": {
+        "file": "cluster/tls_connection.go",
+        "line": 46
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "ag.timeout(ag.opts.GroupInterval)",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "dispatch/dispatch.go",
+        "line": 942
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "kafka.DefaultPingTimeout",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "eventrecorder/kafka.go",
+        "line": 233
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "ko.flushBudget",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "eventrecorder/kafka.go",
+        "line": 373
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "DefaultPingTimeout",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "kafka/client.go",
+        "line": 115
+      },
+      "package": "kafka",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "n.conf.Timeout",
+      "detail": "context.WithTimeoutCause",
+      "attrs": {
+        "call": "context.WithTimeoutCause"
+      },
+      "location": {
+        "file": "notify/incidentio/incidentio.go",
+        "line": 207
+      },
+      "package": "notify/incidentio",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "n.conf.Timeout",
+      "detail": "context.WithTimeoutCause",
+      "attrs": {
+        "call": "context.WithTimeoutCause"
+      },
+      "location": {
+        "file": "notify/pagerduty/pagerduty.go",
+        "line": 333
+      },
+      "package": "notify/pagerduty",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "cenkalti/backoff",
+      "detail": "github.com/cenkalti/backoff/v5",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/retry_stage.go",
+        "line": 22
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "exponential backoff",
+      "detail": "backoff.NewExponentialBackOff",
+      "attrs": {
+        "call": "backoff.NewExponentialBackOff"
+      },
+      "location": {
+        "file": "notify/retry_stage.go",
+        "line": 111
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "n.conf.Timeout",
+      "detail": "context.WithTimeoutCause",
+      "attrs": {
+        "call": "context.WithTimeoutCause"
+      },
+      "location": {
+        "file": "notify/slack/slack.go",
+        "line": 157
+      },
+      "package": "notify/slack",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "n.conf.Timeout",
+      "detail": "context.WithTimeoutCause",
+      "attrs": {
+        "call": "context.WithTimeoutCause"
+      },
+      "location": {
+        "file": "notify/webhook/webhook.go",
+        "line": 134
+      },
+      "package": "notify/webhook",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "5 * time.Second",
+      "detail": "context.WithTimeout",
+      "attrs": {
+        "call": "context.WithTimeout"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 228
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "alert/alert.go",
+        "line": 18
+      },
+      "package": "alert",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 20
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 29
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promhttp",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 30
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 32
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry instrumentation (otelhttp)",
+      "detail": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/api.go",
+        "line": 35
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 24
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 34
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/connect/connect.go",
+        "line": 35
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/connect/validation.go",
+        "line": 20
+      },
+      "package": "api/connect",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/metrics/metrics.go",
+        "line": 17
+      },
+      "package": "api/metrics",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/metrics/metrics.go",
+        "line": 18
+      },
+      "package": "api/metrics",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/v1_deprecation_router.go",
+        "line": 16
+      },
+      "package": "api",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/v2/api.go",
+        "line": 20
+      },
+      "package": "api/v2",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "api/v2/api.go",
+        "line": 34
+      },
+      "package": "api/v2",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/app.go",
+        "line": 23
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 20
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 21
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promhttp",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/metrics.go",
+        "line": 22
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/options.go",
+        "line": 19
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/options.go",
+        "line": 23
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/reloader.go",
+        "line": 19
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/systemd_linux.go",
+        "line": 17
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/systemd_other.go",
+        "line": 18
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/url.go",
+        "line": 18
+      },
+      "package": "app",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cli/root.go",
+        "line": 28
+      },
+      "package": "cli",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/channel.go",
+        "line": 17
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/channel.go",
+        "line": 22
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/channel.go",
+        "line": 23
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 21
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 31
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/cluster.go",
+        "line": 32
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 17
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 21
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/delegate.go",
+        "line": 22
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 25
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 32
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cluster/tls_transport.go",
+        "line": 33
+      },
+      "package": "cluster",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 27
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/collectors/version",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 28
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 29
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog/flag",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/alertmanager/main.go",
+        "line": 30
+      },
+      "package": "cmd/alertmanager",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "config/coordinator.go",
+        "line": 20
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "config/coordinator.go",
+        "line": 23
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "config/coordinator.go",
+        "line": 24
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "config/receiver/receiver.go",
+        "line": 18
+      },
+      "package": "config/receiver",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "config/receiver/receiver.go",
+        "line": 21
+      },
+      "package": "config/receiver",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "dispatch/dispatch.go",
+        "line": 20
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "dispatch/dispatch.go",
+        "line": 30
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/propagation",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "dispatch/dispatch.go",
+        "line": 31
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 19
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "dispatch/metric.go",
+        "line": 20
+      },
+      "package": "dispatch",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/file.go",
+        "line": 19
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/kafka.go",
+        "line": 20
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/kafka.go",
+        "line": 25
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/metrics.go",
+        "line": 16
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/recorder.go",
+        "line": 28
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/recorder.go",
+        "line": 32
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/webhook.go",
+        "line": 21
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "eventrecorder/webhook.go",
+        "line": 27
+      },
+      "package": "eventrecorder",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "featurecontrol/featurecontrol.go",
+        "line": 19
+      },
+      "package": "featurecontrol",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promhttp",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 23
+      },
+      "package": "httpserver",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "inhibit/inhibit.go",
+        "line": 18
+      },
+      "package": "inhibit",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "inhibit/inhibit.go",
+        "line": 24
+      },
+      "package": "inhibit",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/propagation",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "inhibit/inhibit.go",
+        "line": 25
+      },
+      "package": "inhibit",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "kafka/client.go",
+        "line": 19
+      },
+      "package": "kafka",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "matcher/compat/parse.go",
+        "line": 18
+      },
+      "package": "matcher/compat",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "matcher/compat/parse.go",
+        "line": 24
+      },
+      "package": "matcher/compat",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 26
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 33
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 34
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "nflog/nflog.go",
+        "line": 35
+      },
+      "package": "nflog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/cluster_stages.go",
+        "line": 17
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/dedup_stage.go",
+        "line": 19
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/discord/discord.go",
+        "line": 21
+      },
+      "package": "notify/discord",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/email/email.go",
+        "line": 22
+      },
+      "package": "notify/email",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/incidentio/incidentio.go",
+        "line": 22
+      },
+      "package": "notify/incidentio",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/jira/jira.go",
+        "line": 22
+      },
+      "package": "notify/jira",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/mattermost/mattermost.go",
+        "line": 23
+      },
+      "package": "notify/mattermost",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 18
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/metrics.go",
+        "line": 19
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/msteams/msteams.go",
+        "line": 22
+      },
+      "package": "notify/msteams",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/msteamsv2/msteamsv2.go",
+        "line": 22
+      },
+      "package": "notify/msteamsv2",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/mute.go",
+        "line": 20
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/notify.go",
+        "line": 20
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/notify.go",
+        "line": 26
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/trace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/notify.go",
+        "line": 28
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/opsgenie/opsgenie.go",
+        "line": 21
+      },
+      "package": "notify/opsgenie",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/pagerduty/pagerduty.go",
+        "line": 23
+      },
+      "package": "notify/pagerduty",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/pushover/pushover.go",
+        "line": 19
+      },
+      "package": "notify/pushover",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/retry_stage.go",
+        "line": 19
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/rocketchat/rocketchat.go",
+        "line": 22
+      },
+      "package": "notify/rocketchat",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/set_notifies_stage.go",
+        "line": 18
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/slack/slack.go",
+        "line": 22
+      },
+      "package": "notify/slack",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/slack/types.go",
+        "line": 19
+      },
+      "package": "notify/slack",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/sns/sns.go",
+        "line": 20
+      },
+      "package": "notify/sns",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/telegram/telegram.go",
+        "line": 20
+      },
+      "package": "notify/telegram",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/util.go",
+        "line": 22
+      },
+      "package": "notify",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/victorops/victorops.go",
+        "line": 21
+      },
+      "package": "notify/victorops",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/webex/webex.go",
+        "line": 20
+      },
+      "package": "notify/webex",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/webhook/webhook.go",
+        "line": 22
+      },
+      "package": "notify/webhook",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "notify/wechat/wechat.go",
+        "line": 23
+      },
+      "package": "notify/wechat",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 19
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 23
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 24
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 26
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/propagation",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "provider/mem/mem.go",
+        "line": 27
+      },
+      "package": "provider/mem",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 20
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promauto",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "silence/metrics.go",
+        "line": 21
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "silence/query.go",
+        "line": 23
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "silence/silence.go",
+        "line": 23
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "silence/silence.go",
+        "line": 31
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "promslog",
+      "detail": "github.com/prometheus/common/promslog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "silence/silence.go",
+        "line": 32
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "silence/silencer.go",
+        "line": 18
+      },
+      "package": "silence",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/attribute",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/events.go",
+        "line": 20
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/codes",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/events.go",
+        "line": 21
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/trace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/events.go",
+        "line": 22
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry instrumentation (otelhttptrace)",
+      "detail": "go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/http.go",
+        "line": 22
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry instrumentation (otelhttp)",
+      "detail": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/http.go",
+        "line": 23
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/attribute",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/spans.go",
+        "line": 20
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/trace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/spans.go",
+        "line": 21
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 19
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 27
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 28
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 29
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 30
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/propagation",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 31
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/sdk/resource",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 32
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/sdk/trace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 33
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/semconv/v1.43.0",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 34
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/trace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 35
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "go.opentelemetry.io/otel/trace/noop",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "tracing/tracing.go",
+        "line": 36
+      },
+      "package": "tracing",
+      "confidence": "declared",
+      "extractor": "go"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "pprof-on-default-mux",
+      "severity": "low",
+      "message": "net/http/pprof is imported, which adds /debug/pprof/ to http.DefaultServeMux. Make sure that mux is not exposed publicly.",
+      "location": {
+        "file": "httpserver/httpserver.go",
+        "line": 19
+      },
+      "package": "httpserver"
+    }
+  ],
+  "warnings": [
+    "skipped 96 generated files (use --include-generated to scan them)"
+  ]
+}
