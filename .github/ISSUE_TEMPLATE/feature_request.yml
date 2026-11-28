@@ -1,0 +1,16 @@
+name: Feature request
+description: Something sremap should find, report or do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would help
+      description: What do you want sremap to find or do, and how would you use it?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A code snippet or a sketch of the output you have in mind.

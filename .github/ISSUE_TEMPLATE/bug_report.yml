@@ -1,0 +1,27 @@
+name: Bug report
+description: sremap missed something, reported something wrong, or crashed
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did sremap report, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code sample
+      description: The smallest snippet that shows the problem. Remove anything private.
+      render: go
+  - type: input
+    id: version
+    attributes:
+      label: sremap version
+      description: Output of `sremap version`
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: sremap scan . --exclude examples

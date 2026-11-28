@@ -1,0 +1,24 @@
+name: New language or library
+description: Support for a language, framework or client library
+labels: [extractor]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Language or library
+      placeholder: Python / FastAPI, or github.com/segmentio/kafka-go
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: What should be found
+      description: Which calls, config or metrics should turn into facts? Code samples help a lot.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to work on this
