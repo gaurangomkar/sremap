@@ -220,7 +220,7 @@ func summary(w io.Writer, inv *inventory.Inventory, dir string) {
 	for _, g := range inv.Gaps {
 		sev[g.Severity]++
 	}
-	fmt.Fprintf(w, "  %d gaps (high %d, medium %d, low %d, info %d)\n", len(inv.Gaps), sev[inventory.High], sev[inventory.Medium], sev[inventory.Low], sev[inventory.Info])
+	fmt.Fprintf(w, "  %s (high %d, medium %d, low %d, info %d)\n", plural(len(inv.Gaps), "gap"), sev[inventory.High], sev[inventory.Medium], sev[inventory.Low], sev[inventory.Info])
 	fmt.Fprintf(w, "wrote %s\n", filepath.Join(dir, "OPERATIONS.md"))
 }
 
@@ -247,4 +247,11 @@ func versionString() string {
 		s += ")"
 	}
 	return s
+}
+
+func plural(n int, word string) string {
+	if n == 1 {
+		return "1 " + word
+	}
+	return fmt.Sprintf("%d %ss", n, word)
 }
