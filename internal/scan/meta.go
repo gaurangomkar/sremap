@@ -12,7 +12,7 @@ import (
 // directory name.
 func serviceName(root string) string {
 	if f, err := os.Open(filepath.Join(root, "go.mod")); err == nil {
-		defer f.Close()
+		defer func() { _ = f.Close() }()
 		sc := bufio.NewScanner(f)
 		for sc.Scan() {
 			line := strings.TrimSpace(sc.Text())
