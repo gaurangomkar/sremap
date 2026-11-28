@@ -99,11 +99,15 @@ func (fc *fileCtx) routeCall(c *ast.CallExpr, stack []ast.Node) {
 
 // telemetryCall records tracer and gRPC service names.
 func (fc *fileCtx) telemetryCall(c *ast.CallExpr) {
-	sel, ok := c.Fun.(*ast.SelectorExpr)
-	if !ok {
+	var m string
+	switch f := c.Fun.(type) {
+	case *ast.SelectorExpr:
+		m = f.Sel.Name
+	case *ast.Ident:
+		m = f.Name
+	default:
 		return
 	}
-	m := sel.Sel.Name
 	if m == "Tracer" && len(c.Args) >= 1 && fc.hasImportPrefix("go.opentelemetry.io/otel") {
 		if name, ok := fc.strValue(c.Args[0]); ok {
 			fc.add(inventory.KindTelemetry, "tracer", name, "OpenTelemetry tracer", c, inventory.Declared, nil)
