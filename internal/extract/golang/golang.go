@@ -368,11 +368,8 @@ func (fc *fileCtx) entrypoint() {
 }
 
 // stubs filled in by the other files in this package.
-func (fc *fileCtx) configCall(c *ast.CallExpr, stack []ast.Node)   {}
-func (fc *fileCtx) metricCall(c *ast.CallExpr)                     {}
-func (fc *fileCtx) routeCall(c *ast.CallExpr, stack []ast.Node)    {}
-func (fc *fileCtx) telemetryCall(c *ast.CallExpr)                  {}
-func (fc *fileCtx) structTags(st *ast.StructType)                  {}
-func (fc *fileCtx) callTable(c *ast.CallExpr)                      {}
-func (fc *fileCtx) composite(cl *ast.CompositeLit)                 {}
-func (fc *fileCtx) selector(s *ast.SelectorExpr, stack []ast.Node) {}
+func (fc *fileCtx) configCall(c *ast.CallExpr, stack []ast.Node) {}
+func (fc *fileCtx) metricCall(c *ast.CallExpr)                   {}
+func (fc *fileCtx) routeCall(c *ast.CallExpr, stack []ast.Node)  {}
+func (fc *fileCtx) telemetryCall(c *ast.CallExpr)                {}
+func (fc *fileCtx) structTags(st *ast.StructType)                {}
