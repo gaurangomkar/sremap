@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"regexp"
 	"runtime/debug"
 	"strings"
 
@@ -120,6 +121,8 @@ func (s *scanFlags) parse(args []string) (string, error) {
 	return "", fmt.Errorf("expected one path, got %d: %s", len(pos), strings.Join(pos, " "))
 }
 
+var pseudo = regexp.MustCompile(`\d{14}-[0-9a-f]{12}`)
+
 var severityRank = map[string]int{"high": 0, "medium": 1, "low": 2, "info": 3}
 
 func runScan(ctx context.Context, args []string, stdout, stderr io.Writer) int {
@@ -226,7 +229,9 @@ func shortVersion() string {
 	if version != "dev" {
 		return version
 	}
-	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+	// go install ...@v0.1.0 records the module version. Local builds get a
+	// pseudo-version, which is noise in a report, so ignore those.
+	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" && bi.Main.Version != "(devel)" && !pseudo.MatchString(bi.Main.Version) {
 		return bi.Main.Version
 	}
 	return version
