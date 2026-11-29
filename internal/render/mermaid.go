@@ -85,6 +85,7 @@ func Mermaid(w io.Writer, inv *inventory.Inventory) error {
 
 // label escapes text for a quoted Mermaid label.
 func label(s string) string {
-	r := strings.NewReplacer(`"`, "#quot;", "<", "#lt;", ">", "#gt;", "\n", " ")
-	return r.Replace(s)
+	return mermaidEsc.Replace(s)
 }
+
+var mermaidEsc = strings.NewReplacer(`"`, "#quot;", "<", "#lt;", ">", "#gt;", "\n", " ")
