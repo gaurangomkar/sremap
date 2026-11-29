@@ -47,14 +47,14 @@ Metrics are served on `/metrics` (`routes/api.php:7`). 1 metric in total. These 
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
 - **Laravel queue** (queue) used in `app/Jobs`. Timeouts: `60` (`app/Jobs/ChargeInvoice.php:15`).
 - **billing** (queue) used in `app/Jobs`. Timeouts: `60` (`app/Jobs/ChargeInvoice.php:15`).
 - **services.gateway.url** (http) used in `app/Services`. Timeouts: `10` (`app/Services/GatewayClient.php:15`), `2` (`app/Services/GatewayClient.php:16`).
-- **HTTP (target from runtime config)** (http) used in `app/Services`. Timeouts: `10` (`app/Services/GatewayClient.php:15`), `2` (`app/Services/GatewayClient.php:16`).
-- **POSTGRES (target from runtime config)** (postgres) used in `config`. No timeout found in the same package.
-- **REDIS (target from runtime config)** (redis) used in `config`. No timeout found in the same package.
+- **HTTP (target from runtime config)** (http) used in `app/Services`. None in the same file; elsewhere in the package: `10` (`app/Services/GatewayClient.php:15`), `2` (`app/Services/GatewayClient.php:16`).
+- **PostgreSQL (host from DB_HOST)** (postgres) used in `config`. No timeout found in the same file or package.
+- **Redis (host from REDIS_HOST)** (redis) used in `config`. No timeout found in the same file or package.
 
 ### Configuration
 
@@ -111,8 +111,8 @@ Other routes:
 | queue | billing | `this.onQueue` | `app/Jobs/ChargeInvoice.php:19` |
 | http | services.gateway.url | `GuzzleHttp.Client` | `app/Services/GatewayClient.php:13` |
 | http | HTTP (target from runtime config) | `curl_init` | `app/Services/TaxClient.php:9` |
-| postgres | POSTGRES (target from runtime config) | `env('DB_HOST') in config/database.php` | `config/database.php:9` |
-| redis | REDIS (target from runtime config) | `env('REDIS_HOST') in config/database.php` | `config/database.php:20` |
+| postgres | PostgreSQL (host from DB_HOST) | `env('DB_HOST') in config/database.php` | `config/database.php:9` |
+| redis | Redis (host from REDIS_HOST) | `env('REDIS_HOST') in config/database.php` | `config/database.php:20` |
 
 ## Timeouts, retries and circuit breakers
 
@@ -185,6 +185,6 @@ graph LR
   d1[("billing<br/>queue")]
   d2[("services.gateway.url<br/>http")]
   d3[("HTTP (target from runtime config)<br/>http")]
-  d4[("POSTGRES (target from runtime config)<br/>postgres")]
-  d5[("REDIS (target from runtime config)<br/>redis")]
+  d4[("PostgreSQL (host from DB_HOST)<br/>postgres")]
+  d5[("Redis (host from REDIS_HOST)<br/>redis")]
 ```

@@ -44,21 +44,21 @@ No readiness route was found, so the liveness check above is all there is.
 
 2 metrics in total. These names suggest errors, saturation or latency, so start with them:
 
-- none matched; see the metrics table
+- `inventory_supplier_request_seconds` (histogram, `config/initializers/metrics.rb:11`)
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
-- **pg** (postgres) used in `.`. No timeout found in the same package.
-- **redis-rb** (redis) used in `.`. No timeout found in the same package.
-- **Sidekiq** (queue) used in `.`. No timeout found in the same package.
-- **Faraday** (http) used in `.`. No timeout found in the same package.
-- **api.supplier.example.com** (http) used in `app/clients`. Timeouts: `1` (`app/clients/warehouse_client.rb:3`), `2` (`app/clients/warehouse_client.rb:3`).
+- **pg** (postgres) used in `.`. No timeout found in the same file or package.
+- **redis-rb** (redis) used in `.`. No timeout found in the same file or package.
+- **Sidekiq** (queue) used in `.`. No timeout found in the same file or package.
+- **Faraday** (http) used in `.`. No timeout found in the same file or package.
+- **api.supplier.example.com** (http) used in `app/clients`. None in the same file; elsewhere in the package: `1` (`app/clients/warehouse_client.rb:3`), `2` (`app/clients/warehouse_client.rb:3`).
 - **warehouse.internal:8080** (http) used in `app/clients`. Timeouts: `1` (`app/clients/warehouse_client.rb:3`), `2` (`app/clients/warehouse_client.rb:3`).
-- **Sidekiq job** (queue) used in `app/jobs`. No timeout found in the same package.
-- **restock** (queue) used in `app/jobs`. No timeout found in the same package.
-- **Sidekiq (Redis)** (queue) used in `config/initializers`. No timeout found in the same package.
+- **Sidekiq job** (queue) used in `app/jobs`. No timeout found in the same file or package.
+- **restock** (queue) used in `app/jobs`. No timeout found in the same file or package.
+- **Sidekiq (Redis)** (queue) used in `config/initializers`. No timeout found in the same file or package.
 
 ### Configuration
 

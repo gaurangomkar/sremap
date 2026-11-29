@@ -44,19 +44,19 @@ The readiness route tells you whether it should receive traffic yet.
 
 Metrics are served on `/metrics` (`src/index.ts:18`). 2 metrics in total. These names suggest errors, saturation or latency, so start with them:
 
-- none matched; see the metrics table
+- `checkout_inventory_request_seconds` (histogram, `src/metrics.ts:11`)
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
-- **REDIS (target from runtime config)** (redis) used in `src`. Timeouts: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
+- **Redis (target from runtime config)** (redis) used in `src`. Timeouts: `200` (`src/cache.ts:8`).
 - **HTTP (target from runtime config)** (http) used in `src/clients`. Timeouts: `1500` (`src/clients/inventory.ts:5`).
-- **api.taxvendor.example** (http) used in `src/clients`. Timeouts: `1500` (`src/clients/inventory.ts:5`).
-- **POSTGRES (target from runtime config)** (postgres) used in `src`. Timeouts: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
-- **KAFKA (target from runtime config)** (kafka) used in `src`. Timeouts: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
-- **AWS SDK: sqs** (aws) used in `src`. Timeouts: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
-- **AMQP (target from runtime config)** (amqp) used in `src`. Timeouts: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
+- **api.taxvendor.example** (http) used in `src/clients`. None in the same file; elsewhere in the package: `1500` (`src/clients/inventory.ts:5`).
+- **PostgreSQL (target from runtime config)** (postgres) used in `src`. Timeouts: `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`).
+- **Kafka (target from runtime config)** (kafka) used in `src`. None in the same file; elsewhere in the package: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
+- **AWS SDK: sqs** (aws) used in `src`. None in the same file; elsewhere in the package: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
+- **RabbitMQ (target from runtime config)** (amqp) used in `src`. None in the same file; elsewhere in the package: `200` (`src/cache.ts:8`), `30000` (`src/db.ts:7`), `2000` (`src/db.ts:8`), and 1 more.
 
 ### Configuration
 
@@ -105,13 +105,13 @@ Other routes:
 
 | Type | Target | Found by | Where |
 |---|---|---|---|
-| redis | REDIS (target from runtime config) | `ioredis` | `src/cache.ts:4` |
+| redis | Redis (target from runtime config) | `ioredis` | `src/cache.ts:4` |
 | http | HTTP (target from runtime config) | `axios.create` | `src/clients/inventory.ts:5` |
 | http | api.taxvendor.example | `axios.post` | `src/clients/tax.ts:5` |
-| postgres | POSTGRES (target from runtime config) | `pg.Pool` | `src/db.ts:4` |
-| kafka | KAFKA (target from runtime config) | `kafkajs.Kafka` | `src/events.ts:5` |
+| postgres | PostgreSQL (target from runtime config) | `pg.Pool` | `src/db.ts:4` |
+| kafka | Kafka (target from runtime config) | `kafkajs.Kafka` | `src/events.ts:5` |
 | aws | AWS SDK: sqs | `@aws-sdk/client-sqs.SQSClient` | `src/events.ts:8` |
-| amqp | AMQP (target from runtime config) | `amqplib.connect` | `src/worker.js:10` |
+| amqp | RabbitMQ (target from runtime config) | `amqplib.connect` | `src/worker.js:10` |
 
 ## Timeouts, retries and circuit breakers
 
@@ -180,11 +180,11 @@ graph LR
   svc --> p1
   p1 --> d5
   p1 --> d6
-  d0[("REDIS (target from runtime config)<br/>redis")]
-  d1[("POSTGRES (target from runtime config)<br/>postgres")]
-  d2[("KAFKA (target from runtime config)<br/>kafka")]
+  d0[("Redis (target from runtime config)<br/>redis")]
+  d1[("PostgreSQL (target from runtime config)<br/>postgres")]
+  d2[("Kafka (target from runtime config)<br/>kafka")]
   d3[("AWS SDK: sqs<br/>aws")]
-  d4[("AMQP (target from runtime config)<br/>amqp")]
+  d4[("RabbitMQ (target from runtime config)<br/>amqp")]
   d5[("HTTP (target from runtime config)<br/>http")]
   d6[("api.taxvendor.example<br/>http")]
 ```

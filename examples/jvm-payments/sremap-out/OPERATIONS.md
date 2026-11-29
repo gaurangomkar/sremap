@@ -12,7 +12,7 @@ This is a draft built from static analysis of the code. Every row links to the l
 | Entrypoints | 2 |
 | Listeners | 2 |
 | Endpoints | 6 |
-| Dependencies | 8 distinct |
+| Dependencies | 7 distinct |
 | Timeouts, retries, breakers | 9 |
 | Flags | 0 |
 | Environment variables | 8 distinct |
@@ -24,7 +24,7 @@ This is a draft built from static analysis of the code. Every row links to the l
 | Severity | Rule | Finding | Where |
 |---|---|---|---|
 | medium | `http-client-no-timeout` | new RestTemplate() has no connect or read timeout, so a slow upstream can hang the calling thread forever. Build it with RestTemplateBuilder and set timeouts. | `src/main/java/com/shop/payments/FxRates.java:9` |
-| info | `no-logging-library` | No logging library was found (log/slog, zap, zerolog, logrus, go-kit log and others are recognised). | repo-wide |
+| info | `no-logging-library` | No logging library was found. sremap recognises the common ones for each language (slog, zap, structlog, winston, pino, SLF4J, Serilog, Monolog and others), so this service may be writing to stdout by hand. | repo-wide |
 | info | `no-tracing` | No tracing library was found. Following a request across services will rely on logs. | repo-wide |
 
 ## Draft runbook
@@ -50,12 +50,11 @@ Metrics are served on `/actuator/prometheus` (`pom.xml:23`). 2 metrics in total.
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
-- **RestTemplate/RestClient** (http) used in `src/main/java/com/shop/payments`. Timeouts: `Duration.ofSeconds(1)` (`src/main/java/com/shop/payments/AcquirerClient.java:18`), `Duration.ofSeconds(3)` (`src/main/java/com/shop/payments/AcquirerClient.java:19`).
-- **HTTP (target from runtime config)** (http) used in `src/main/java/com/shop/payments`. Timeouts: `Duration.ofSeconds(1)` (`src/main/java/com/shop/payments/AcquirerClient.java:18`), `Duration.ofSeconds(3)` (`src/main/java/com/shop/payments/AcquirerClient.java:19`).
-- **Spring Kafka** (kafka) used in `src/main/java/com/shop/payments`. Timeouts: `Duration.ofSeconds(1)` (`src/main/java/com/shop/payments/AcquirerClient.java:18`), `Duration.ofSeconds(3)` (`src/main/java/com/shop/payments/AcquirerClient.java:19`).
-- **topic payments.refund-requested** (kafka) used in `src/main/kotlin/com/shop/payments`. No timeout found in the same package.
+- **fx.example.com** (http) used in `src/main/java/com/shop/payments`. None in the same file; elsewhere in the package: `Duration.ofSeconds(1)` (`src/main/java/com/shop/payments/AcquirerClient.java:18`), `Duration.ofSeconds(3)` (`src/main/java/com/shop/payments/AcquirerClient.java:19`).
+- **Spring Kafka** (kafka) used in `src/main/java/com/shop/payments`. None in the same file; elsewhere in the package: `Duration.ofSeconds(1)` (`src/main/java/com/shop/payments/AcquirerClient.java:18`), `Duration.ofSeconds(3)` (`src/main/java/com/shop/payments/AcquirerClient.java:19`).
+- **topic payments.refund-requested** (kafka) used in `src/main/kotlin/com/shop/payments`. No timeout found in the same file or package.
 - **localhost:5432** (postgres) used in `src/main/resources`. Timeouts: `2000` (`src/main/resources/application.yml:14`), `500ms` (`src/main/resources/application.yml:20`).
 - **localhost:9092** (kafka) used in `src/main/resources`. Timeouts: `2000` (`src/main/resources/application.yml:14`), `500ms` (`src/main/resources/application.yml:20`).
 - **localhost** (redis) used in `src/main/resources`. Timeouts: `2000` (`src/main/resources/application.yml:14`), `500ms` (`src/main/resources/application.yml:20`).
@@ -111,8 +110,7 @@ Other routes:
 
 | Type | Target | Found by | Where |
 |---|---|---|---|
-| http | RestTemplate/RestClient | `org.springframework.web.client.RestTemplate` | `src/main/java/com/shop/payments/AcquirerClient.java:9` |
-| http | HTTP (target from runtime config) | `rest.getForObject` | `src/main/java/com/shop/payments/FxRates.java:12` |
+| http | fx.example.com | `rest.getForObject` | `src/main/java/com/shop/payments/FxRates.java:12` |
 | kafka | Spring Kafka | `org.springframework.kafka.core.KafkaTemplate` | `src/main/java/com/shop/payments/PaymentController.java:6` |
 | kafka | topic payments.refund-requested | `org.springframework.kafka.annotation.KafkaListener` | `src/main/kotlin/com/shop/payments/RefundListener.kt:10` |
 | postgres | localhost:5432 | `spring.datasource.url` | `src/main/resources/application.yml:9` |
@@ -179,22 +177,20 @@ graph LR
   svc --> p0
   p0 --> d0
   p0 --> d1
-  p0 --> d2
   p1["src/main/kotlin/com/shop/payments"]
   svc --> p1
-  p1 --> d3
+  p1 --> d2
   p2["src/main/resources"]
   svc --> p2
+  p2 --> d3
   p2 --> d4
   p2 --> d5
   p2 --> d6
-  p2 --> d7
-  d0[("RestTemplate/RestClient<br/>http")]
-  d1[("HTTP (target from runtime config)<br/>http")]
-  d2[("Spring Kafka<br/>kafka")]
-  d3[("topic payments.refund-requested<br/>kafka")]
-  d4[("localhost:5432<br/>postgres")]
-  d5[("localhost:9092<br/>kafka")]
-  d6[("localhost<br/>redis")]
-  d7[("acquirer.example.com<br/>http")]
+  d0[("fx.example.com<br/>http")]
+  d1[("Spring Kafka<br/>kafka")]
+  d2[("topic payments.refund-requested<br/>kafka")]
+  d3[("localhost:5432<br/>postgres")]
+  d4[("localhost:9092<br/>kafka")]
+  d5[("localhost<br/>redis")]
+  d6[("acquirer.example.com<br/>http")]
 ```

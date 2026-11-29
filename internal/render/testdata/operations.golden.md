@@ -46,11 +46,11 @@ Metrics are served on `/metrics` ([cmd/shop/main.go:23](https://github.com/acme/
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
-- **HTTP (target from runtime config)** (http) used in `pay`. Timeouts: `3 * time.Second` ([pay/pay.go:20](https://github.com/acme/shop/blob/0123456789abcdef0123456789abcdef01234567/pay/pay.go#L20)).
+- **HTTP (target from runtime config)** (http) used in `pay`. None in the same file; elsewhere in the package: `3 * time.Second` ([pay/pay.go:20](https://github.com/acme/shop/blob/0123456789abcdef0123456789abcdef01234567/pay/pay.go#L20)).
 - **payments.example.com** (http) used in `pay`. Timeouts: `3 * time.Second` ([pay/pay.go:20](https://github.com/acme/shop/blob/0123456789abcdef0123456789abcdef01234567/pay/pay.go#L20)).
-- **lib/pq** (postgres) used in `store`. No timeout found in the same package.
+- **lib/pq** (postgres) used in `store`. No timeout found in the same file or package.
 
 ### Configuration
 

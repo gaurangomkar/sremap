@@ -44,17 +44,17 @@ The readiness route tells you whether it should receive traffic yet.
 
 2 metrics in total. These names suggest errors, saturation or latency, so start with them:
 
-- none matched; see the metrics table
+- `orders_payment_request_seconds` (histogram, `orders/metrics.py:8`)
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
-- **REDIS (target from runtime config)** (redis) used in `orders`. Timeouts: `0.5` (`orders/cache.py:5`), `5` (`orders/db.py:14`), `10000` (`orders/events.py:12`).
-- **fraud-check.internal** (http) used in `orders/clients`. Timeouts: `3.0` (`orders/clients/payments.py:6`).
+- **Redis (target from runtime config)** (redis) used in `orders`. Timeouts: `0.5` (`orders/cache.py:5`).
+- **fraud-check.internal** (http) used in `orders/clients`. None in the same file; elsewhere in the package: `3.0` (`orders/clients/payments.py:6`).
 - **HTTP (target from runtime config)** (http) used in `orders/clients`. Timeouts: `3.0` (`orders/clients/payments.py:6`).
-- **asyncpg** (postgres) used in `orders`. Timeouts: `0.5` (`orders/cache.py:5`), `5` (`orders/db.py:14`), `10000` (`orders/events.py:12`).
-- **KAFKA (target from runtime config)** (kafka) used in `orders`. Timeouts: `0.5` (`orders/cache.py:5`), `5` (`orders/db.py:14`), `10000` (`orders/events.py:12`).
+- **asyncpg** (postgres) used in `orders`. Timeouts: `5` (`orders/db.py:14`).
+- **Kafka (target from runtime config)** (kafka) used in `orders`. Timeouts: `10000` (`orders/events.py:12`).
 
 ### Configuration
 
@@ -103,11 +103,11 @@ Other routes:
 
 | Type | Target | Found by | Where |
 |---|---|---|---|
-| redis | REDIS (target from runtime config) | `redis.asyncio.Redis` | `orders/cache.py:5` |
+| redis | Redis (target from runtime config) | `redis.asyncio.Redis` | `orders/cache.py:5` |
 | http | fraud-check.internal | `requests.post` | `orders/clients/fraud.py:8` |
 | http | HTTP (target from runtime config) | `httpx.AsyncClient` | `orders/clients/payments.py:6` |
 | postgres | asyncpg | `asyncpg.create_pool` | `orders/db.py:10` |
-| kafka | KAFKA (target from runtime config) | `aiokafka.AIOKafkaProducer` | `orders/events.py:9` |
+| kafka | Kafka (target from runtime config) | `aiokafka.AIOKafkaProducer` | `orders/events.py:9` |
 
 ## Timeouts, retries and circuit breakers
 
@@ -172,9 +172,9 @@ graph LR
   svc --> p1
   p1 --> d3
   p1 --> d4
-  d0[("REDIS (target from runtime config)<br/>redis")]
+  d0[("Redis (target from runtime config)<br/>redis")]
   d1[("asyncpg<br/>postgres")]
-  d2[("KAFKA (target from runtime config)<br/>kafka")]
+  d2[("Kafka (target from runtime config)<br/>kafka")]
   d3[("fraud-check.internal<br/>http")]
   d4[("HTTP (target from runtime config)<br/>http")]
 ```

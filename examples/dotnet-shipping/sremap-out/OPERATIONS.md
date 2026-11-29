@@ -44,24 +44,24 @@ The readiness route tells you whether it should receive traffic yet.
 
 2 metrics in total. These names suggest errors, saturation or latency, so start with them:
 
-- none matched; see the metrics table
+- `shipping_quote_seconds` (histogram, `src/Shipping.Api/Controllers/ShipmentsController.cs:15`)
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
-- **printer.warehouse.local** (http) used in `src/Shipping.Api/Clients`. Timeouts: `DateTime.UtcNow.AddSeconds(2)` (`src/Shipping.Api/Clients/RatesClient.cs:12`).
+- **printer.warehouse.local** (http) used in `src/Shipping.Api/Clients`. None in the same file; elsewhere in the package: `DateTime.UtcNow.AddSeconds(2)` (`src/Shipping.Api/Clients/RatesClient.cs:12`).
 - **rates.internal:5001** (grpc) used in `src/Shipping.Api/Clients`. Timeouts: `DateTime.UtcNow.AddSeconds(2)` (`src/Shipping.Api/Clients/RatesClient.cs:12`).
-- **Npgsql** (postgres) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **Redis** (redis) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **HttpClient CarrierClient** (http) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **HTTP (target from runtime config)** (http) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **HttpClient LabelPrinter** (http) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **KAFKA (target from runtime config)** (kafka) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **pg.shipping.internal** (postgres) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **redis.shipping.internal:6379** (redis) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **api.carrier.example.com** (http) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
-- **kafka.internal:9092** (kafka) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`), `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`), `5` (`src/Shipping.Api/appsettings.json:14`).
+- **Npgsql** (postgres) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`).
+- **Redis** (redis) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`).
+- **HttpClient CarrierClient** (http) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`).
+- **HTTP (target from runtime config)** (http) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`).
+- **HttpClient LabelPrinter** (http) used in `src/Shipping.Api`. Timeouts: `TimeSpan.FromSeconds(config.GetValue<int>("Carrier:TimeoutSeconds"))` (`src/Shipping.Api/Program.cs:21`).
+- **Kafka (target from runtime config)** (kafka) used in `src/Shipping.Api`. Timeouts: `10000` (`src/Shipping.Api/ShipmentPublisher.cs:15`).
+- **pg.shipping.internal** (postgres) used in `src/Shipping.Api`. Timeouts: `5` (`src/Shipping.Api/appsettings.json:14`).
+- **redis.shipping.internal:6379** (redis) used in `src/Shipping.Api`. Timeouts: `5` (`src/Shipping.Api/appsettings.json:14`).
+- **api.carrier.example.com** (http) used in `src/Shipping.Api`. Timeouts: `5` (`src/Shipping.Api/appsettings.json:14`).
+- **kafka.internal:9092** (kafka) used in `src/Shipping.Api`. Timeouts: `5` (`src/Shipping.Api/appsettings.json:14`).
 
 ### Configuration
 
@@ -113,7 +113,7 @@ Other routes:
 | http | HttpClient CarrierClient | `builder.Services.AddHttpClient` | `src/Shipping.Api/Program.cs:18` |
 | http | HTTP (target from runtime config) | `c.BaseAddress` | `src/Shipping.Api/Program.cs:20` |
 | http | HttpClient LabelPrinter | `builder.Services.AddHttpClient` | `src/Shipping.Api/Program.cs:25` |
-| kafka | KAFKA (target from runtime config) | `ProducerConfig` | `src/Shipping.Api/ShipmentPublisher.cs:11` |
+| kafka | Kafka (target from runtime config) | `ProducerConfig` | `src/Shipping.Api/ShipmentPublisher.cs:11` |
 | postgres | pg.shipping.internal | `ConnectionStrings:Shipping` | `src/Shipping.Api/appsettings.json:4` |
 | redis | redis.shipping.internal:6379 | `ConnectionStrings:Redis` | `src/Shipping.Api/appsettings.json:5` |
 | http | api.carrier.example.com | `Carrier:BaseUrl` | `src/Shipping.Api/appsettings.json:13` |
@@ -195,7 +195,7 @@ graph LR
   d2[("HttpClient CarrierClient<br/>http")]
   d3[("HTTP (target from runtime config)<br/>http")]
   d4[("HttpClient LabelPrinter<br/>http")]
-  d5[("KAFKA (target from runtime config)<br/>kafka")]
+  d5[("Kafka (target from runtime config)<br/>kafka")]
   d6[("pg.shipping.internal<br/>postgres")]
   d7[("redis.shipping.internal:6379<br/>redis")]
   d8[("api.carrier.example.com<br/>http")]

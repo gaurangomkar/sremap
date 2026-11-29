@@ -5,21 +5,19 @@ graph LR
   svc --> p0
   p0 --> d0
   p0 --> d1
-  p0 --> d2
   p1["src/main/kotlin/com/shop/payments"]
   svc --> p1
-  p1 --> d3
+  p1 --> d2
   p2["src/main/resources"]
   svc --> p2
+  p2 --> d3
   p2 --> d4
   p2 --> d5
   p2 --> d6
-  p2 --> d7
-  d0[("RestTemplate/RestClient<br/>http")]
-  d1[("HTTP (target from runtime config)<br/>http")]
-  d2[("Spring Kafka<br/>kafka")]
-  d3[("topic payments.refund-requested<br/>kafka")]
-  d4[("localhost:5432<br/>postgres")]
-  d5[("localhost:9092<br/>kafka")]
-  d6[("localhost<br/>redis")]
-  d7[("acquirer.example.com<br/>http")]
+  d0[("fx.example.com<br/>http")]
+  d1[("Spring Kafka<br/>kafka")]
+  d2[("topic payments.refund-requested<br/>kafka")]
+  d3[("localhost:5432<br/>postgres")]
+  d4[("localhost:9092<br/>kafka")]
+  d5[("localhost<br/>redis")]
+  d6[("acquirer.example.com<br/>http")]
