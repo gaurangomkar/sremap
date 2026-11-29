@@ -169,7 +169,7 @@ func (f *File) generic() {
 		walk = func(args []Arg, depth int) {
 			for _, a := range args {
 				if a.Key != "" {
-					f.genericKey(c, a.Key, a.Val, c.Callee+" "+a.Key)
+					f.genericKey(c, a.Key, a.Val, f.Describe(c)+" "+a.Key)
 				}
 				if a.Val.Kind == Map && depth < 3 {
 					walk(a.Val.Pairs, depth+1)
@@ -182,16 +182,16 @@ func (f *File) generic() {
 		switch {
 		case isTimeoutMethod(f, c) && !f.matchedKind(c, inventory.KindResilience):
 			if p := c.Positional(); len(p) > 0 {
-				f.Fact(inventory.KindResilience, "timeout", Short(f.Plain(p[0])), c.Callee, c.Line, h, nil)
+				f.Fact(inventory.KindResilience, "timeout", Short(f.Plain(p[0])), f.Describe(c), c.Line, h, nil)
 			}
 		case retryMethods[n] && !f.matchedKind(c, inventory.KindResilience):
 			name := c.Method
 			if p := c.Positional(); len(p) > 0 {
 				name = Short(f.Plain(p[0]))
 			}
-			f.Fact(inventory.KindResilience, "retry", name, c.Callee, c.Line, h, nil)
+			f.Fact(inventory.KindResilience, "retry", name, f.Describe(c), c.Line, h, nil)
 		case breakerMethods[n] && !f.matchedKind(c, inventory.KindResilience):
-			f.Fact(inventory.KindResilience, "circuit-breaker", c.Method, c.Callee, c.Line, h, nil)
+			f.Fact(inventory.KindResilience, "circuit-breaker", c.Method, f.Describe(c), c.Line, h, nil)
 		case tlsOnKeys[n]:
 			if p := c.Positional(); len(p) > 0 && isTrue(p[0]) {
 				f.Gap("tls-verify-disabled", inventory.Medium, tlsMsg, c.Line)
