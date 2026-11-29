@@ -18,6 +18,7 @@ import (
 	"github.com/gaurangomkar/sremap/internal/extract/golang"
 	"github.com/gaurangomkar/sremap/internal/extract/javascript"
 	"github.com/gaurangomkar/sremap/internal/extract/jvm"
+	"github.com/gaurangomkar/sremap/internal/extract/php"
 	"github.com/gaurangomkar/sremap/internal/extract/python"
 	"github.com/gaurangomkar/sremap/internal/extract/ruby"
 	"github.com/gaurangomkar/sremap/internal/gaps"
@@ -53,6 +54,7 @@ func Default() *extract.Registry {
 		csharp.New(),
 		csharp.NewConfig(),
 		ruby.New(),
+		php.New(),
 	)
 }
 
