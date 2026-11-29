@@ -122,3 +122,20 @@ func ArgTrue(k string) func(*File, *Call) bool {
 func L(prefix string, k inventory.Kind, cat, label string) Lib {
 	return Lib{Prefix: prefix, Kind: k, Category: cat, Label: label}
 }
+
+// And is true when every condition is.
+func And(ws ...func(*File, *Call) bool) func(*File, *Call) bool {
+	return func(f *File, c *Call) bool {
+		for _, w := range ws {
+			if !w(f, c) {
+				return false
+			}
+		}
+		return true
+	}
+}
+
+// Not negates a condition.
+func Not(w func(*File, *Call) bool) func(*File, *Call) bool {
+	return func(f *File, c *Call) bool { return !w(f, c) }
+}
