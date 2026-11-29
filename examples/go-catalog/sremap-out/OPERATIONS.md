@@ -12,7 +12,7 @@ This is a draft built from static analysis of the code. Every row links to the l
 | Entrypoints | 1 |
 | Listeners | 1 |
 | Endpoints | 5 |
-| Dependencies | 5 distinct |
+| Dependencies | 3 distinct |
 | Timeouts, retries, breakers | 3 |
 | Flags | 1 |
 | Environment variables | 2 distinct |
@@ -49,11 +49,9 @@ Metrics are served on `/metrics` (`cmd/catalog/main.go:50`). 1 metric in total. 
 
 ### Dependencies
 
-When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.
+When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.
 
-- **PostgreSQL (lib/pq)** (postgres) used in `cmd/catalog`. Timeouts: `2 * time.Second` (`cmd/catalog/main.go:36`), `500 * time.Millisecond` (`cmd/catalog/main.go:37`).
-- **Redis (go-redis)** (redis) used in `cmd/catalog`. Timeouts: `2 * time.Second` (`cmd/catalog/main.go:36`), `500 * time.Millisecond` (`cmd/catalog/main.go:37`).
-- **postgres** (sql) used in `cmd/catalog`. Timeouts: `2 * time.Second` (`cmd/catalog/main.go:36`), `500 * time.Millisecond` (`cmd/catalog/main.go:37`).
+- **postgres** (postgres) used in `cmd/catalog`. Timeouts: `2 * time.Second` (`cmd/catalog/main.go:36`), `500 * time.Millisecond` (`cmd/catalog/main.go:37`).
 - **Redis** (redis) used in `cmd/catalog`. Timeouts: `2 * time.Second` (`cmd/catalog/main.go:36`), `500 * time.Millisecond` (`cmd/catalog/main.go:37`).
 - **redis.catalog.internal:6379** (redis) used in `cmd/catalog`. Timeouts: `2 * time.Second` (`cmd/catalog/main.go:36`), `500 * time.Millisecond` (`cmd/catalog/main.go:37`).
 
@@ -98,9 +96,7 @@ Other routes:
 
 | Type | Target | Found by | Where |
 |---|---|---|---|
-| postgres | PostgreSQL (lib/pq) | `github.com/lib/pq` | `cmd/catalog/main.go:11` |
-| redis | Redis (go-redis) | `github.com/redis/go-redis/v9` | `cmd/catalog/main.go:14` |
-| sql | postgres | `sql.Open` | `cmd/catalog/main.go:26` |
+| postgres | postgres | `sql.Open` | `cmd/catalog/main.go:26` |
 | redis | Redis | `redis.NewClient` | `cmd/catalog/main.go:34` |
 | redis | redis.catalog.internal:6379 | `redis.Options.Addr` | `cmd/catalog/main.go:35` |
 
@@ -151,11 +147,7 @@ graph LR
   p0 --> d0
   p0 --> d1
   p0 --> d2
-  p0 --> d3
-  p0 --> d4
-  d0[("PostgreSQL (lib/pq)<br/>postgres")]
-  d1[("Redis (go-redis)<br/>redis")]
-  d2[("postgres<br/>sql")]
-  d3[("Redis<br/>redis")]
-  d4[("redis.catalog.internal:6379<br/>redis")]
+  d0[("postgres<br/>postgres")]
+  d1[("Redis<br/>redis")]
+  d2[("redis.catalog.internal:6379<br/>redis")]
 ```

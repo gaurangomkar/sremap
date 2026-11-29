@@ -163,22 +163,6 @@
     {
       "kind": "dependency",
       "category": "http",
-      "name": "RestTemplate/RestClient",
-      "detail": "org.springframework.web.client.RestTemplate",
-      "attrs": {
-        "source": "import"
-      },
-      "location": {
-        "file": "src/main/java/com/shop/payments/AcquirerClient.java",
-        "line": 9
-      },
-      "package": "src/main/java/com/shop/payments",
-      "confidence": "declared",
-      "extractor": "java"
-    },
-    {
-      "kind": "dependency",
-      "category": "http",
       "name": "https://fx.example.com/latest?from={from}&to={to}",
       "detail": "rest.getForObject",
       "attrs": {
@@ -705,7 +689,7 @@
     {
       "rule": "no-logging-library",
       "severity": "info",
-      "message": "No logging library was found (log/slog, zap, zerolog, logrus, go-kit log and others are recognised)."
+      "message": "No logging library was found. sremap recognises the common ones for each language (slog, zap, structlog, winston, pino, SLF4J, Serilog, Monolog and others), so this service may be writing to stdout by hand."
     },
     {
       "rule": "no-tracing",

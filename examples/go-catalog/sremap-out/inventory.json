@@ -53,38 +53,6 @@
     {
       "kind": "dependency",
       "category": "postgres",
-      "name": "PostgreSQL (lib/pq)",
-      "detail": "github.com/lib/pq",
-      "attrs": {
-        "source": "import"
-      },
-      "location": {
-        "file": "cmd/catalog/main.go",
-        "line": 11
-      },
-      "package": "cmd/catalog",
-      "confidence": "declared",
-      "extractor": "go"
-    },
-    {
-      "kind": "dependency",
-      "category": "redis",
-      "name": "Redis (go-redis)",
-      "detail": "github.com/redis/go-redis/v9",
-      "attrs": {
-        "source": "import"
-      },
-      "location": {
-        "file": "cmd/catalog/main.go",
-        "line": 14
-      },
-      "package": "cmd/catalog",
-      "confidence": "declared",
-      "extractor": "go"
-    },
-    {
-      "kind": "dependency",
-      "category": "sql",
       "name": "postgres",
       "detail": "sql.Open",
       "attrs": {
