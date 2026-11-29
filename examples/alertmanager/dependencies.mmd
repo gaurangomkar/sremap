@@ -28,6 +28,9 @@ graph LR
   svc --> p7
   p7 --> d4
   p7 --> d5
+  p8["ui/mantine-ui/src/data"]
+  svc --> p8
+  p8 --> d2
   d0[("HTTP client from config<br/>http")]
   d1[("Kafka (franz-go)<br/>kafka")]
   d2[("HTTP (target from runtime config)<br/>http")]
