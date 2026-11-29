@@ -10,7 +10,12 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -22,9 +27,72 @@ jobs:
       - name: Vet
         run: go vet ./...
       - name: Test
+        if: runner.os != 'Windows'
         run: go test -count=1 -race ./...
+      - name: Test (no race detector)
+        if: runner.os == 'Windows'
+        run: go test -count=1 ./...
       - name: Scan this repo
-        run: go run ./cmd/sremap scan . --out /tmp/sremap-self
+        run: go run ./cmd/sremap scan . --out ${{ runner.temp }}/sremap-self
+
+  # One job per language, so a failure points at the extractor and its
+  # example straight away.
+  language:
+    name: language (${{ matrix.lang }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lang: go
+            pkg: ./internal/extract/golang/...
+            example: go-catalog
+          - lang: python
+            pkg: ./internal/extract/python/...
+            example: python-orders
+          - lang: typescript-javascript
+            pkg: ./internal/extract/javascript/...
+            example: node-checkout
+          - lang: java-kotlin
+            pkg: ./internal/extract/jvm/...
+            example: jvm-payments
+          - lang: csharp
+            pkg: ./internal/extract/csharp/...
+            example: dotnet-shipping
+          - lang: ruby
+            pkg: ./internal/extract/ruby/...
+            example: rails-inventory
+          - lang: php
+            pkg: ./internal/extract/php/...
+            example: laravel-billing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Detector and negative tests
+        run: go test -count=1 -race -v ${{ matrix.pkg }}
+      - name: Golden output for examples/${{ matrix.example }}
+        run: go test -count=1 ./cmd/sremap -run 'TestExamples/${{ matrix.example }}$' -v
+
+  cross:
+    name: build (${{ matrix.goos }}/${{ matrix.goarch }})
+    strategy:
+      matrix:
+        goos: [linux, darwin, windows]
+        goarch: [amd64, arm64]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Static build
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: go build -trimpath -ldflags "-s -w" -o /tmp/sremap ./cmd/sremap
 
   lint:
     runs-on: ubuntu-latest
