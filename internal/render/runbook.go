@@ -15,7 +15,7 @@ type Section struct {
 }
 
 // signalMetric picks metric names that usually matter during an incident.
-var signalMetric = regexp.MustCompile(`(?i)(error|fail|invalid|dropped|exceeded|timeout|duration|latency|in_flight|queue|retr)`)
+var signalMetric = regexp.MustCompile(`(?i)(error|fail|invalid|dropped|reject|exceeded|timeout|duration|latency|seconds|_ms$|millis|in_flight|inflight|pending|backlog|lag|queue|retr|throttl|saturat|5xx)`)
 
 // Runbook builds a draft runbook from the inventory using fixed templates.
 // It never says anything the inventory does not support.
@@ -89,25 +89,38 @@ func Runbook(inv *inventory.Inventory, opt Options) []Section {
 	if len(deps) == 0 {
 		b.WriteString("No outbound dependencies were found.\n")
 	} else {
-		b.WriteString("When requests fail or slow down, check these in turn. Timeouts set in the same package are listed so you know how long a call can hang.\n\n")
+		b.WriteString("When requests fail or slow down, check these in turn. Timeouts set in the same file are listed (or in the same package when the file sets none) so you know how long a call can hang.\n\n")
 		timeouts := filter(inv.ByKind(inventory.KindResilience), func(f inventory.Fact) bool {
 			return f.Category == "timeout" && !strings.HasPrefix(f.Detail, "http.Server.")
 		})
 		for _, g := range groupBy(deps, depLabel) {
 			var tos []string
+			files := map[string]bool{}
+			for _, l := range g.Locs {
+				files[l.File] = true
+			}
 			for _, t := range timeouts {
-				if contains(g.Pkgs, t.Package) {
+				if files[t.Location.File] {
 					tos = append(tos, fmt.Sprintf("`%s` (%s)", t.Name, cite(base, t.Location)))
 				}
+			}
+			label := ". Timeouts: "
+			if len(tos) == 0 {
+				for _, t := range timeouts {
+					if contains(g.Pkgs, t.Package) {
+						tos = append(tos, fmt.Sprintf("`%s` (%s)", t.Name, cite(base, t.Location)))
+					}
+				}
+				label = ". None in the same file; elsewhere in the package: "
 			}
 			line := fmt.Sprintf("- **%s** (%s) used in %s", g.Key, g.First.Category, strings.Join(quoteAll(g.Pkgs), ", "))
 			if len(tos) > 0 {
 				if len(tos) > 3 {
 					tos = append(tos[:3], fmt.Sprintf("and %d more", len(tos)-3))
 				}
-				line += ". Timeouts: " + strings.Join(tos, ", ")
+				line += label + strings.Join(tos, ", ")
 			} else {
-				line += ". No timeout found in the same package"
+				line += ". No timeout found in the same file or package"
 			}
 			b.WriteString(line + ".\n")
 		}
