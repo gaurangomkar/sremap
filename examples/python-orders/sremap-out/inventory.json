@@ -1,0 +1,588 @@
+{
+  "tool": "sremap",
+  "version": "example",
+  "service": "python-orders",
+  "root": "python-orders",
+  "languages": {
+    "Python": 11
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "pydantic-settings",
+      "detail": "pydantic_settings",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 3
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ORDERS_DATABASE_URL",
+      "detail": "pydantic settings field",
+      "attrs": {
+        "source": "pydantic BaseSettings"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 9
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ORDERS_REDIS_HOST",
+      "detail": "pydantic settings field",
+      "attrs": {
+        "default": "localhost",
+        "source": "pydantic BaseSettings"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 10
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ORDERS_KAFKA_BROKERS",
+      "detail": "pydantic settings field",
+      "attrs": {
+        "default": "localhost:9092",
+        "source": "pydantic BaseSettings"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 11
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ORDERS_PAYMENTS_URL",
+      "detail": "pydantic settings field",
+      "attrs": {
+        "default": "http://payments:8080",
+        "source": "pydantic BaseSettings"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 12
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ORDERS_CACHE_TTL_SECONDS",
+      "detail": "pydantic settings field",
+      "attrs": {
+        "default": "300",
+        "source": "pydantic BaseSettings"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 13
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "SENTRY_DSN",
+      "detail": "os.getenv",
+      "attrs": {
+        "call": "os.getenv"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 18
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "LOG_LEVEL",
+      "detail": "os.environ.get",
+      "attrs": {
+        "call": "os.environ.get",
+        "default": "info"
+      },
+      "location": {
+        "file": "orders/config.py",
+        "line": 19
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "port",
+      "detail": "HTTP port",
+      "attrs": {
+        "default": "8000"
+      },
+      "location": {
+        "file": "serve.py",
+        "line": 7
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "workers",
+      "detail": "uvicorn worker processes",
+      "attrs": {
+        "default": "2"
+      },
+      "location": {
+        "file": "serve.py",
+        "line": 8
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "{settings.redis_host}",
+      "detail": "redis.asyncio.Redis",
+      "attrs": {
+        "call": "redis.asyncio.Redis",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "orders/cache.py",
+        "line": 5
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "https://fraud-check.internal/api/score",
+      "detail": "requests.post",
+      "attrs": {
+        "call": "requests.post"
+      },
+      "location": {
+        "file": "orders/clients/fraud.py",
+        "line": 8
+      },
+      "package": "orders/clients",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{settings.payments_url}",
+      "detail": "httpx.AsyncClient",
+      "attrs": {
+        "call": "httpx.AsyncClient",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "orders/clients/payments.py",
+        "line": 6
+      },
+      "package": "orders/clients",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "asyncpg",
+      "detail": "asyncpg.create_pool",
+      "attrs": {
+        "call": "asyncpg.create_pool"
+      },
+      "location": {
+        "file": "orders/db.py",
+        "line": 10
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "{settings.kafka_brokers}",
+      "detail": "aiokafka.AIOKafkaProducer",
+      "attrs": {
+        "call": "aiokafka.AIOKafkaProducer",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "orders/events.py",
+        "line": 9
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "endpoint",
+      "category": "metrics",
+      "name": "/metrics",
+      "detail": "prometheus_client.make_asgi_app",
+      "attrs": {
+        "call": "prometheus_client.make_asgi_app",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 18
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/healthz",
+      "detail": "GET /healthz",
+      "attrs": {
+        "method": "GET",
+        "register": "app.get",
+        "role": "health"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 32
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/readyz",
+      "detail": "GET /readyz",
+      "attrs": {
+        "method": "GET",
+        "register": "app.get",
+        "role": "readiness"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 37
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/orders",
+      "detail": "POST /orders",
+      "attrs": {
+        "method": "POST",
+        "register": "app.post",
+        "role": "api"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 43
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/orders/{order_id}",
+      "detail": "GET /orders/{order_id}",
+      "attrs": {
+        "method": "GET",
+        "register": "app.get",
+        "role": "api"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 56
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "app",
+      "name": "orders/main.py",
+      "detail": "fastapi.FastAPI",
+      "attrs": {
+        "call": "fastapi.FastAPI"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 17
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "main",
+      "name": "serve.py",
+      "detail": "if __name__ == \"__main__\"",
+      "location": {
+        "file": "serve.py",
+        "line": 5
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "{args.port}",
+      "detail": "uvicorn.run",
+      "attrs": {
+        "call": "uvicorn.run",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "serve.py",
+        "line": 10
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "orders_created_total",
+      "detail": "Orders accepted by the API.",
+      "attrs": {
+        "labels": "channel",
+        "type": "counter"
+      },
+      "location": {
+        "file": "orders/metrics.py",
+        "line": 3
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "orders_payment_request_seconds",
+      "detail": "Time spent waiting on the payments service.",
+      "attrs": {
+        "type": "histogram"
+      },
+      "location": {
+        "file": "orders/metrics.py",
+        "line": 8
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "0.5",
+      "detail": "redis.asyncio.Redis socket_timeout",
+      "attrs": {
+        "field": "socket_timeout"
+      },
+      "location": {
+        "file": "orders/cache.py",
+        "line": 5
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "3.0",
+      "detail": "httpx.Timeout",
+      "attrs": {
+        "call": "httpx.Timeout"
+      },
+      "location": {
+        "file": "orders/clients/payments.py",
+        "line": 6
+      },
+      "package": "orders/clients",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "stop_after_attempt(3)",
+      "detail": "tenacity.retry",
+      "attrs": {
+        "call": "tenacity.retry"
+      },
+      "location": {
+        "file": "orders/clients/payments.py",
+        "line": 9
+      },
+      "package": "orders/clients",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "5",
+      "detail": "asyncpg.create_pool command_timeout",
+      "attrs": {
+        "field": "command_timeout"
+      },
+      "location": {
+        "file": "orders/db.py",
+        "line": 14
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "10000",
+      "detail": "aiokafka.AIOKafkaProducer request_timeout_ms",
+      "attrs": {
+        "field": "request_timeout_ms"
+      },
+      "location": {
+        "file": "orders/events.py",
+        "line": 12
+      },
+      "package": "orders",
+      "confidence": "heuristic",
+      "extractor": "python"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "structlog",
+      "detail": "structlog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 1
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "telemetry",
+      "category": "error-reporting",
+      "name": "Sentry",
+      "detail": "sentry_sdk",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 2
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus_client",
+      "detail": "prometheus_client",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "orders/main.py",
+        "line": 4
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus_client",
+      "detail": "prometheus_client",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "orders/metrics.py",
+        "line": 1
+      },
+      "package": "orders",
+      "confidence": "declared",
+      "extractor": "python"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "http-client-no-timeout",
+      "severity": "medium",
+      "message": "requests.post is called without a timeout and this client has no default, so a slow upstream can hang it forever.",
+      "location": {
+        "file": "orders/clients/fraud.py",
+        "line": 8
+      },
+      "package": "orders/clients"
+    },
+    {
+      "rule": "no-tracing",
+      "severity": "info",
+      "message": "No tracing library was found. Following a request across services will rely on logs."
+    }
+  ]
+}
