@@ -1,0 +1,31 @@
+graph LR
+  svc["dotnet-shipping"]
+  clients(("clients")) -->|"api, liveness, metrics, readiness"| svc
+  p0["src/Shipping.Api"]
+  svc --> p0
+  p0 --> d0
+  p0 --> d1
+  p0 --> d2
+  p0 --> d3
+  p0 --> d4
+  p0 --> d5
+  p0 --> d6
+  p0 --> d7
+  p0 --> d8
+  p0 --> d9
+  p1["src/Shipping.Api/Clients"]
+  svc --> p1
+  p1 --> d10
+  p1 --> d11
+  d0[("Npgsql<br/>postgres")]
+  d1[("Redis<br/>redis")]
+  d2[("HttpClient CarrierClient<br/>http")]
+  d3[("HTTP (target from runtime config)<br/>http")]
+  d4[("HttpClient LabelPrinter<br/>http")]
+  d5[("KAFKA (target from runtime config)<br/>kafka")]
+  d6[("pg.shipping.internal<br/>postgres")]
+  d7[("redis.shipping.internal:6379<br/>redis")]
+  d8[("api.carrier.example.com<br/>http")]
+  d9[("kafka.internal:9092<br/>kafka")]
+  d10[("printer.warehouse.local<br/>http")]
+  d11[("rates.internal:5001<br/>grpc")]
