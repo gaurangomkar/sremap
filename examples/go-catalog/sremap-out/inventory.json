@@ -1,0 +1,376 @@
+{
+  "tool": "sremap",
+  "version": "example",
+  "service": "go-catalog",
+  "root": "go-catalog",
+  "languages": {
+    "Go": 2
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "addr",
+      "detail": "address to listen on",
+      "attrs": {
+        "default": "\":8080\"",
+        "type": "String"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 23
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DATABASE_URL",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 26
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "PRICING_URL",
+      "detail": "os.Getenv",
+      "location": {
+        "file": "internal/pricing/client.go",
+        "line": 17
+      },
+      "package": "internal/pricing",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "PostgreSQL (lib/pq)",
+      "detail": "github.com/lib/pq",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 11
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "Redis (go-redis)",
+      "detail": "github.com/redis/go-redis/v9",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 14
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "sql",
+      "name": "postgres",
+      "detail": "sql.Open",
+      "attrs": {
+        "call": "sql.Open"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 26
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "Redis",
+      "detail": "redis.NewClient",
+      "attrs": {
+        "call": "redis.NewClient"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 34
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "redis.catalog.internal:6379",
+      "detail": "redis.Options.Addr",
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 35
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/healthz",
+      "detail": "/healthz",
+      "attrs": {
+        "register": "HandleFunc",
+        "role": "health"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 44
+      },
+      "package": "cmd/catalog",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/readyz",
+      "detail": "/readyz",
+      "attrs": {
+        "register": "HandleFunc",
+        "role": "readiness"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 45
+      },
+      "package": "cmd/catalog",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/metrics",
+      "detail": "/metrics",
+      "attrs": {
+        "register": "Handle",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 50
+      },
+      "package": "cmd/catalog",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "metrics",
+      "name": "promhttp.Handler",
+      "detail": "Prometheus metrics handler",
+      "attrs": {
+        "role": "metrics"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 50
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/products/",
+      "detail": "/products/",
+      "attrs": {
+        "register": "HandleFunc",
+        "role": "api"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 51
+      },
+      "package": "cmd/catalog",
+      "confidence": "heuristic",
+      "extractor": "go"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "main",
+      "name": "cmd/catalog",
+      "detail": "func main",
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 22
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "{*addr}",
+      "detail": "http.Server.Addr",
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 53
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "catalog_lookups_total",
+      "detail": "Product lookups by cache result.",
+      "attrs": {
+        "labels": "cache",
+        "type": "counter"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 17
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "2 * time.Second",
+      "detail": "redis.Options.DialTimeout",
+      "attrs": {
+        "field": "DialTimeout"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 36
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "500 * time.Millisecond",
+      "detail": "redis.Options.ReadTimeout",
+      "attrs": {
+        "field": "ReadTimeout"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 37
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "5 * time.Second",
+      "detail": "http.Server.ReadHeaderTimeout",
+      "attrs": {
+        "field": "ReadHeaderTimeout"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 53
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "log/slog",
+      "detail": "log/slog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 6
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 12
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Prometheus client_golang",
+      "detail": "github.com/prometheus/client_golang/prometheus/promhttp",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "cmd/catalog/main.go",
+        "line": 13
+      },
+      "package": "cmd/catalog",
+      "confidence": "declared",
+      "extractor": "go"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "http-client-no-timeout",
+      "severity": "medium",
+      "message": "http.Client created without Timeout. Requests can hang if the upstream stops responding.",
+      "location": {
+        "file": "internal/pricing/client.go",
+        "line": 21
+      },
+      "package": "internal/pricing"
+    },
+    {
+      "rule": "no-retry-or-breaker",
+      "severity": "low",
+      "message": "No retry or circuit breaker code was found. That can be fine, but check how the service behaves when a dependency fails."
+    },
+    {
+      "rule": "no-tracing",
+      "severity": "info",
+      "message": "No tracing library was found. Following a request across services will rely on logs."
+    }
+  ]
+}
