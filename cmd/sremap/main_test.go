@@ -85,3 +85,41 @@ func TestVersion(t *testing.T) {
 		t.Errorf("exit %d, out %q", code, out.String())
 	}
 }
+
+func TestLanguages(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	if code := run(context.Background(), []string{"languages"}, &stdout, &stderr); code != 0 {
+		t.Fatalf("exit %d: %s", code, stderr.String())
+	}
+	for _, want := range []string{"Go", "*.py", "*.tsx", "Kotlin", "appsettings*.json", "Gemfile", "*.php", "issues/13"} {
+		if !strings.Contains(stdout.String(), want) {
+			t.Errorf("languages output missing %q:\n%s", want, stdout.String())
+		}
+	}
+}
+
+func TestShortOutAndWorkers(t *testing.T) {
+	out := t.TempDir()
+	var stdout, stderr bytes.Buffer
+	code := run(context.Background(), []string{"scan", "-o", out, "-workers", "2", fixture}, &stdout, &stderr)
+	if code != 0 {
+		t.Fatalf("exit %d: %s", code, stderr.String())
+	}
+	if _, err := os.Stat(filepath.Join(out, "OPERATIONS.md")); err != nil {
+		t.Error(err)
+	}
+	if !strings.Contains(stdout.String(), "(Go ") {
+		t.Errorf("summary should break files down by language: %q", stdout.String())
+	}
+}
+
+func TestNothingToScan(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	code := run(context.Background(), []string{"scan", "-q", "-o", t.TempDir(), t.TempDir()}, &stdout, &stderr)
+	if code != 0 {
+		t.Fatalf("exit %d", code)
+	}
+	if !strings.Contains(stderr.String(), "no supported source files") {
+		t.Errorf("stderr = %q", stderr.String())
+	}
+}
