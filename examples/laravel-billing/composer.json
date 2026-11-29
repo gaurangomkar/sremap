@@ -1,0 +1,10 @@
+{
+    "name": "example/laravel-billing",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0",
+        "guzzlehttp/guzzle": "^7.8",
+        "promphp/prometheus_client_php": "^2.10",
+        "predis/predis": "^2.2"
+    }
+}

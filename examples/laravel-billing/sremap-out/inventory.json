@@ -1,0 +1,665 @@
+{
+  "tool": "sremap",
+  "version": "example",
+  "service": "laravel-billing",
+  "root": "laravel-billing",
+  "languages": {
+    "PHP": 10
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_HOST",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "127.0.0.1"
+      },
+      "location": {
+        "file": "app/Providers/MetricsServiceProvider.php",
+        "line": 14
+      },
+      "package": "app/Providers",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "services.gateway.url",
+      "detail": "config",
+      "attrs": {
+        "call": "config"
+      },
+      "location": {
+        "file": "app/Services/GatewayClient.php",
+        "line": 14
+      },
+      "package": "app/Services",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "services.tax.url",
+      "detail": "config",
+      "attrs": {
+        "call": "config"
+      },
+      "location": {
+        "file": "app/Services/TaxClient.php",
+        "line": 9
+      },
+      "package": "app/Services",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_CONNECTION",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "pgsql"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 4
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_HOST",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "127.0.0.1"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 9
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_PORT",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "5432"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 10
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_DATABASE",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "billing"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 11
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_USERNAME",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "billing"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 12
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_PASSWORD",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": ""
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 13
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_CLIENT",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "predis"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 18
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_HOST",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "127.0.0.1"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 20
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_PORT",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "6379"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 21
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "GATEWAY_URL",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "https://api.gateway.example.com"
+      },
+      "location": {
+        "file": "config/services.php",
+        "line": 5
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "GATEWAY_KEY",
+      "detail": "env",
+      "attrs": {
+        "call": "env"
+      },
+      "location": {
+        "file": "config/services.php",
+        "line": 6
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "TAX_URL",
+      "detail": "env",
+      "attrs": {
+        "call": "env",
+        "default": "https://tax.example.com/v1/rates"
+      },
+      "location": {
+        "file": "config/services.php",
+        "line": 9
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "dependency",
+      "category": "queue",
+      "name": "Laravel queue",
+      "detail": "job ChargeInvoice",
+      "attrs": {
+        "job": "ChargeInvoice"
+      },
+      "location": {
+        "file": "app/Jobs/ChargeInvoice.php",
+        "line": 9
+      },
+      "package": "app/Jobs",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "dependency",
+      "category": "queue",
+      "name": "billing",
+      "detail": "this.onQueue",
+      "attrs": {
+        "call": "this.onQueue"
+      },
+      "location": {
+        "file": "app/Jobs/ChargeInvoice.php",
+        "line": 19
+      },
+      "package": "app/Jobs",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "services.gateway.url",
+      "detail": "GuzzleHttp.Client",
+      "attrs": {
+        "call": "GuzzleHttp.Client"
+      },
+      "location": {
+        "file": "app/Services/GatewayClient.php",
+        "line": 13
+      },
+      "package": "app/Services",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "services.tax.url?country={$country}",
+      "detail": "curl_init",
+      "attrs": {
+        "call": "curl_init",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "app/Services/TaxClient.php",
+        "line": 9
+      },
+      "package": "app/Services",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "{DB_HOST}",
+      "detail": "env('DB_HOST') in config/database.php",
+      "attrs": {
+        "default": "127.0.0.1",
+        "dynamic": "true",
+        "env": "DB_HOST"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 9
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "{REDIS_HOST}",
+      "detail": "env('REDIS_HOST') in config/database.php",
+      "attrs": {
+        "default": "127.0.0.1",
+        "dynamic": "true",
+        "env": "REDIS_HOST"
+      },
+      "location": {
+        "file": "config/database.php",
+        "line": 20
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/up",
+      "detail": "?.withRouting",
+      "attrs": {
+        "call": "?.withRouting",
+        "role": "health"
+      },
+      "location": {
+        "file": "bootstrap/app.php",
+        "line": 7
+      },
+      "package": "bootstrap",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/metrics",
+      "detail": "GET /metrics",
+      "attrs": {
+        "method": "GET",
+        "register": "Illuminate.Support.Facades.Route.get",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "routes/api.php",
+        "line": 7
+      },
+      "package": "routes",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/v1/invoices/{invoice}",
+      "detail": "GET /v1/invoices/{invoice}",
+      "attrs": {
+        "method": "GET",
+        "register": "Illuminate.Support.Facades.Route.get",
+        "role": "api"
+      },
+      "location": {
+        "file": "routes/api.php",
+        "line": 10
+      },
+      "package": "routes",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/v1/invoices",
+      "detail": "POST /v1/invoices",
+      "attrs": {
+        "method": "POST",
+        "register": "Illuminate.Support.Facades.Route.post",
+        "role": "api"
+      },
+      "location": {
+        "file": "routes/api.php",
+        "line": 11
+      },
+      "package": "routes",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/v1/invoices/{invoice}/charge",
+      "detail": "POST /v1/invoices/{invoice}/charge",
+      "attrs": {
+        "method": "POST",
+        "register": "Illuminate.Support.Facades.Route.post",
+        "role": "api"
+      },
+      "location": {
+        "file": "routes/api.php",
+        "line": 12
+      },
+      "package": "routes",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "app",
+      "name": "bootstrap/app.php",
+      "detail": "Illuminate.Foundation.Application.configure",
+      "attrs": {
+        "call": "Illuminate.Foundation.Application.configure"
+      },
+      "location": {
+        "file": "bootstrap/app.php",
+        "line": 6
+      },
+      "package": "bootstrap",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "main",
+      "name": "public/index.php",
+      "detail": "front controller",
+      "location": {
+        "file": "public/index.php",
+        "line": 1
+      },
+      "package": "public",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "billing_charges_queued_total",
+      "detail": "Charges sent to the queue.",
+      "attrs": {
+        "labels": "source",
+        "type": "counter"
+      },
+      "location": {
+        "file": "app/Http/Controllers/InvoiceController.php",
+        "line": 17
+      },
+      "package": "app/Http/Controllers",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "5",
+      "detail": "ChargeInvoice::$tries",
+      "attrs": {
+        "job": "ChargeInvoice"
+      },
+      "location": {
+        "file": "app/Jobs/ChargeInvoice.php",
+        "line": 13
+      },
+      "package": "app/Jobs",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "60",
+      "detail": "ChargeInvoice::$timeout",
+      "attrs": {
+        "job": "ChargeInvoice"
+      },
+      "location": {
+        "file": "app/Jobs/ChargeInvoice.php",
+        "line": 15
+      },
+      "package": "app/Jobs",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "10",
+      "detail": "GuzzleHttp.Client timeout",
+      "attrs": {
+        "field": "timeout"
+      },
+      "location": {
+        "file": "app/Services/GatewayClient.php",
+        "line": 15
+      },
+      "package": "app/Services",
+      "confidence": "heuristic",
+      "extractor": "php"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "2",
+      "detail": "GuzzleHttp.Client connect_timeout",
+      "attrs": {
+        "field": "connect_timeout"
+      },
+      "location": {
+        "file": "app/Services/GatewayClient.php",
+        "line": 16
+      },
+      "package": "app/Services",
+      "confidence": "heuristic",
+      "extractor": "php"
+    },
+    {
+      "kind": "resilience",
+      "category": "rate-limit",
+      "name": "throttle:120,1",
+      "detail": "?.middleware",
+      "attrs": {
+        "call": "?.middleware"
+      },
+      "location": {
+        "file": "routes/api.php",
+        "line": 9
+      },
+      "package": "routes",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus_client_php",
+      "detail": "Prometheus.CollectorRegistry",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/Http/Controllers/InvoiceController.php",
+        "line": 6
+      },
+      "package": "app/Http/Controllers",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus_client_php",
+      "detail": "Prometheus.CollectorRegistry",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/Providers/MetricsServiceProvider.php",
+        "line": 6
+      },
+      "package": "app/Providers",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus_client_php",
+      "detail": "Prometheus.Storage.Redis",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/Providers/MetricsServiceProvider.php",
+        "line": 7
+      },
+      "package": "app/Providers",
+      "confidence": "declared",
+      "extractor": "php"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "Laravel logging (Monolog)",
+      "detail": "Illuminate.Foundation.Application",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "bootstrap/app.php",
+        "line": 3
+      },
+      "package": "bootstrap",
+      "confidence": "declared",
+      "extractor": "php"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "tls-verify-disabled",
+      "severity": "medium",
+      "message": "Certificate validation is switched off here, so the connection can be intercepted. Fine in a test, risky anywhere else.",
+      "location": {
+        "file": "app/Services/TaxClient.php",
+        "line": 11
+      },
+      "package": "app/Services"
+    },
+    {
+      "rule": "no-readiness-endpoint",
+      "severity": "low",
+      "message": "There is a health route but no separate readiness route. Traffic may reach the service before it is ready."
+    },
+    {
+      "rule": "no-tracing",
+      "severity": "info",
+      "message": "No tracing library was found. Following a request across services will rely on logs."
+    }
+  ]
+}
