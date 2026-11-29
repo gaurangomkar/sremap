@@ -25,7 +25,8 @@ type Ref struct {
 	Key   string // named argument, keyword or annotation element
 	Field string // key inside a map literal (at Pos, or any map when Pos is -1)
 	Chain string // first argument of this method later in the chain
-	All   bool   // with Chain: collect the first argument of every such call
+	All   bool   // with Chain: collect every argument of every such call
+	Pairs bool   // with All: the arguments are key, value pairs; keep the keys
 }
 
 // P is the positional argument i.
@@ -45,6 +46,9 @@ func Ch(m string) Ref { return Ref{Pos: -1, Chain: m} }
 
 // ChAll collects every argument of every call to m later in the chain.
 func ChAll(m string) Ref { return Ref{Pos: -1, Chain: m, All: true} }
+
+// ChKeys collects the keys of tag("k", "v") style calls in the chain.
+func ChKeys(m string) Ref { return Ref{Pos: -1, Chain: m, All: true, Pairs: true} }
 
 // R is shorthand for a list of refs.
 func R(refs ...Ref) []Ref { return refs }
@@ -292,6 +296,10 @@ func (r *Rule) fact(f *File, c *Call) {
 			name = s
 		}
 	}
+	if r.URL && r.Kind == inventory.KindDependency && strings.HasPrefix(name, "/") {
+		// a path on a client whose base URL is set elsewhere
+		return
+	}
 	if r.NameFmt != "" && name != r.Label {
 		name = fmt.Sprintf(r.NameFmt, name)
 	}
@@ -359,7 +367,14 @@ func (r *Rule) route(f *File, c *Call) {
 		if v.Kind == List && len(v.Items) > 0 {
 			v = v.Items[0]
 		}
-		raw, dyn = f.Show(v)
+		if v.Kind == Func {
+			// post { ... } in a Ktor route block: the handler, no path
+			if c.Prefix == "" && !c.Annotation {
+				return
+			}
+		} else {
+			raw, dyn = f.Show(v)
+		}
 	} else if c.Prefix == "" && !c.Annotation {
 		return
 	}
@@ -375,7 +390,9 @@ func (r *Rule) route(f *File, c *Call) {
 		if v, ok := f.Lookup(c, r.MethodFrom); ok {
 			var ms []string
 			for _, s := range f.ListStrings(v) {
-				s = strings.ToUpper(strings.TrimPrefix(strings.TrimPrefix(s, "RequestMethod."), "HttpMethod."))
+				// RequestMethod.PUT, HttpMethod.Get, :get
+				s = strings.Trim(s, "{}")
+				s = strings.ToUpper(s[strings.LastIndex(s, ".")+1:])
 				s = strings.TrimPrefix(strings.TrimPrefix(s, ":"), "{")
 				if s != "" {
 					ms = append(ms, strings.Trim(s, "{}"))
@@ -445,7 +462,7 @@ func (r *Rule) metric(f *File, c *Call) {
 	}
 	if lv, ok := f.Lookup(c, r.Labels); ok {
 		ls := f.ListStrings(lv)
-		if r.Labels[0].All {
+		if r.Labels[0].Pairs {
 			// tag("k", "v") pairs: keep the keys only
 			ls = everyOther(ls)
 		}

@@ -319,3 +319,24 @@ func underPrefix(path, prefix string) bool {
 	}
 	return false
 }
+
+// Describe names a call for a detail column. A call on the result of
+// another call, such as builder.rootUri(x).setConnectTimeout(y), is shown
+// from the start of the chain rather than as "?.setConnectTimeout".
+func (f *File) Describe(c *Call) string {
+	if !strings.HasPrefix(c.Callee, "?.") {
+		return c.Callee
+	}
+	root := c
+	for i := 0; i < 20 && root.Recv != nil; i++ {
+		r, ok := f.byRange[[2]uint32{root.Recv.StartByte(), root.Recv.EndByte()}]
+		if !ok {
+			break
+		}
+		root = r
+	}
+	if root == c || strings.HasPrefix(root.Callee, "?.") {
+		return c.Callee
+	}
+	return root.Callee + "(...)." + c.Method
+}
