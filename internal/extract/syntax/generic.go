@@ -199,7 +199,7 @@ func (f *File) generic() {
 		}
 
 		// a client method called with a URL literal
-		if urlMethods[n] && !f.matchedKind(c, inventory.KindDependency) && !f.matchedKind(c, inventory.KindEndpoint) {
+		if urlMethods[n] && !f.matchedKind(c, inventory.KindDependency) && !f.matchedKind(c, inventory.KindEndpoint) && !f.matchedKind(c, inventory.KindConfig) {
 			for i, p := range c.Positional() {
 				if i > 1 {
 					break

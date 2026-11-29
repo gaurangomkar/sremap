@@ -242,6 +242,8 @@ func entryLabel(f inventory.Fact) string {
 		return "app object"
 	case f.Detail == "func main":
 		return "main package"
+	case f.Category == "rack":
+		return "rack app"
 	default:
 		return "main"
 	}
