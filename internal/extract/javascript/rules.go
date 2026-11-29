@@ -1,6 +1,7 @@
 package javascript
 
 import (
+	"regexp"
 	"strings"
 
 	"github.com/gaurangomkar/sremap/internal/extract/syntax"
@@ -140,8 +141,12 @@ func hasHandler(_ *syntax.File, c *syntax.Call) bool {
 	}
 	last := p[len(p)-1]
 	switch last.Kind {
-	case syntax.Func, syntax.Ident:
+	case syntax.Func:
 		return true
+	case syntax.Ident:
+		// a named handler, unless the receiver is plainly a client:
+		// client.post('/orders', body)
+		return !clientRecv(c)
 	case syntax.Other:
 		t := last.Text
 		return !strings.HasPrefix(t, "req.") && !strings.HasPrefix(t, "request.") && !strings.HasPrefix(t, "ctx.")
@@ -166,7 +171,7 @@ const insecureGRPC = "This gRPC connection has no TLS. Fine inside a mesh that a
 var rules = []syntax.Rule{
 	// outbound HTTP
 	Dep("http", "axios", plus(each("axios.", verbs), "^axios", "axios.request")...).N(P(0), F(0, "url")).U().NeedTO(inventory.Low),
-	Dep("http", "axios instance", "axios.create").N(F(0, "baseURL")).U(),
+	Dep("http", "axios instance", "axios.create").N(F(0, "baseURL")).U().NeedTO(inventory.Low),
 	Dep("http", "fetch", "^fetch", "node-fetch", "undici.fetch", "^globalThis.fetch").NoAnn().N(P(0), F(0, "url")).U().NeedTO(inventory.Low),
 	Dep("http", "got", plus(each("got.", verbs), "^got")...).N(P(0), F(0, "url")).U(),
 	Dep("http", "got instance", "got.extend").N(F(0, "prefixUrl")).U(),
@@ -249,4 +254,14 @@ var rules = []syntax.Rule{
 	Lis("http", "listen", "*.listen").NoAnn().I(servers...).If(notFunc).N(F(0, "port"), P(0)),
 	Lis("http", "hono node server", "@hono/node-server.serve").N(F(0, "port")),
 	Ent("app", "^express", "^fastify", "fastify.fastify", "^koa", "hono.Hono", "@nestjs/core.NestFactory.create", "http.createServer", "https.createServer", "node:http.createServer", "@hapi/hapi.server", "^restify.createServer"),
+}
+
+var clientNames = regexp.MustCompile(`(?i)(client|http|api|axios|request|session|fetch|cache|store|repo|db|redis|map)$`)
+
+func clientRecv(c *syntax.Call) bool {
+	recv := c.Callee[:max(0, strings.LastIndex(c.Callee, "."))]
+	if i := strings.LastIndex(recv, "."); i >= 0 {
+		recv = recv[i+1:]
+	}
+	return recv != "" && clientNames.MatchString(recv)
 }

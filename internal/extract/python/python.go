@@ -168,6 +168,9 @@ func (a adapter) call(f *syntax.File, n *ts.Node) *syntax.Call {
 	}
 	if f.Type(fn) == "attribute" {
 		c.Line = f.Line(f.Field(fn, "attribute"))
+		if c.Annotation {
+			c.Prefix = routerPrefix(f, a, f.Field(fn, "object"))
+		}
 	}
 	c.Args = a.args(f, f.Field(n, "arguments"))
 	return c
@@ -320,4 +323,28 @@ func djangoDebug(f *syntax.File) {
 	if v, ok := f.Consts["DEBUG"]; ok && v.Kind == syntax.Bool && v.Str == "true" {
 		f.Gap("debug-mode-enabled", inventory.Medium, "DEBUG = True in Django settings shows stack traces and settings to anyone who triggers an error. Read it from the environment instead.", f.Line(v.Node))
 	}
+}
+
+// routerPrefix returns the prefix of a module-level router, as in
+// r = APIRouter(prefix="/api") or bp = Blueprint("x", __name__, url_prefix="/x").
+func routerPrefix(f *syntax.File, a adapter, recv *ts.Node) string {
+	if f.Type(recv) != "identifier" {
+		return ""
+	}
+	v, ok := f.Consts[f.Text(recv)]
+	if !ok || v.Kind != syntax.CallV || v.Call == nil {
+		return ""
+	}
+	m := v.Call.Callee[strings.LastIndex(v.Call.Callee, ".")+1:]
+	if m != "APIRouter" && m != "Blueprint" {
+		return ""
+	}
+	for _, arg := range v.Call.Args {
+		if arg.Key == "prefix" || arg.Key == "url_prefix" {
+			if s, ok := f.String(arg.Val); ok {
+				return s
+			}
+		}
+	}
+	return ""
 }

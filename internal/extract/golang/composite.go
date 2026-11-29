@@ -47,6 +47,11 @@ func (fc *fileCtx) composite(cl *ast.CompositeLit) {
 			fc.gap("http-server-no-read-timeout", inventory.Medium,
 				"http.Server has neither ReadHeaderTimeout nor ReadTimeout, so slow clients can hold connections open.", cl)
 		}
+	case p == "crypto/tls" && typ == "Config":
+		if v, ok := fs["InsecureSkipVerify"]; ok && fc.text(v) == "true" {
+			fc.gap("tls-verify-disabled", inventory.Medium,
+				"tls.Config sets InsecureSkipVerify, so certificates are not checked and the connection can be intercepted. Fine in a test, risky anywhere else.", cl)
+		}
 	case p == "net" && typ == "Dialer":
 		timeout("Timeout", "net.Dialer")
 	case isRedis(p) && (typ == "Options" || typ == "ClusterOptions" || typ == "UniversalOptions" || typ == "FailoverOptions"):
