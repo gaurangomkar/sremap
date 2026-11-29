@@ -15,6 +15,7 @@ import (
 
 	"github.com/gaurangomkar/sremap/internal/extract"
 	"github.com/gaurangomkar/sremap/internal/extract/golang"
+	"github.com/gaurangomkar/sremap/internal/extract/python"
 	"github.com/gaurangomkar/sremap/internal/gaps"
 	"github.com/gaurangomkar/sremap/internal/inventory"
 )
@@ -37,13 +38,19 @@ type Options struct {
 // Default returns the registry with every built-in extractor. New languages
 // get added here.
 func Default() *extract.Registry {
-	return extract.NewRegistry(golang.New())
+	return extract.NewRegistry(
+		golang.New(),
+		python.New(),
+	)
 }
 
 // skipDirs are never descended into.
 var skipDirs = map[string]bool{
 	".git": true, "vendor": true, "node_modules": true, "testdata": true,
 	"third_party": true, "_output": true,
+	// build output and package caches for the other languages
+	"dist": true, "target": true, "obj": true, "bin": true, "__pycache__": true,
+	"venv": true, "site-packages": true, "bower_components": true,
 }
 
 // generated is implemented by extractors that can tell a generated file
