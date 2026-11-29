@@ -14,6 +14,7 @@ import (
 	"sync"
 
 	"github.com/gaurangomkar/sremap/internal/extract"
+	"github.com/gaurangomkar/sremap/internal/extract/csharp"
 	"github.com/gaurangomkar/sremap/internal/extract/golang"
 	"github.com/gaurangomkar/sremap/internal/extract/javascript"
 	"github.com/gaurangomkar/sremap/internal/extract/jvm"
@@ -48,6 +49,8 @@ func Default() *extract.Registry {
 		jvm.NewJava(),
 		jvm.NewConfig(), // before Kotlin, so build.gradle.kts lands here
 		jvm.NewKotlin(),
+		csharp.New(),
+		csharp.NewConfig(),
 	)
 }
 
