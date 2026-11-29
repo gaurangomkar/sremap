@@ -166,6 +166,9 @@ func (a adapter) call(f *syntax.File, n *ts.Node) *syntax.Call {
 	} else {
 		return nil
 	}
+	if f.Type(fn) == "attribute" {
+		c.Line = f.Line(f.Field(fn, "attribute"))
+	}
 	c.Args = a.args(f, f.Field(n, "arguments"))
 	return c
 }
@@ -241,7 +244,9 @@ func (a adapter) Value(f *syntax.File, n *ts.Node) syntax.Value {
 		}
 	case "call":
 		v.Kind = syntax.CallV
-		v.Call = a.call(f, n)
+		v.Call = f.Prep(a.call(f, n))
+	case "lambda":
+		v.Kind = syntax.Func
 	case "parenthesized_expression":
 		if ch := f.Named(n); len(ch) == 1 {
 			return a.Value(f, ch[0])

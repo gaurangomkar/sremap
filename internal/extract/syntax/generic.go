@@ -241,7 +241,7 @@ func (f *File) genericKey(c *Call, key string, v Value, detail string) {
 		if !matched(inventory.KindResilience) {
 			f.Fact(inventory.KindResilience, "timeout", Short(f.Plain(v)), detail, line, h, map[string]string{"field": key})
 		}
-	case retryKeys[n] && !isOff(v) && !isFalse(v):
+	case retryKeys[n] && !isOff(v) && !isFalse(v) && v.Kind != Map:
 		if !matched(inventory.KindResilience) {
 			f.Fact(inventory.KindResilience, "retry", Short(f.Plain(v)), detail, line, h, map[string]string{"field": key})
 		}

@@ -153,8 +153,17 @@ func (f *File) Canonical(dotted string) string {
 
 // AddCall records a call.
 func (f *File) AddCall(c *Call) {
-	if c == nil || c.Callee == "" {
+	if c = f.Prep(c); c == nil || c.Callee == "" {
 		return
+	}
+	f.Calls = append(f.Calls, c)
+}
+
+// Prep fills in Method and Line. Adapters call it for calls they keep
+// inside a Value, which are not recorded.
+func (f *File) Prep(c *Call) *Call {
+	if c == nil {
+		return nil
 	}
 	if c.Method == "" {
 		c.Method = c.Callee
@@ -162,18 +171,23 @@ func (f *File) AddCall(c *Call) {
 			c.Method = c.Callee[i+1:]
 		}
 	}
-	if c.Line == 0 {
+	if c.Line == 0 && c.Node != nil {
 		c.Line = f.Line(c.Node)
 	}
-	f.Calls = append(f.Calls, c)
+	return c
 }
 
-// AddAccess records a keyed read such as process.env.X.
-func (f *File) AddAccess(base, key string, n *ts.Node) {
+// AddAccess records a keyed read such as process.env.X, with an optional
+// default.
+func (f *File) AddAccess(base, key string, n *ts.Node, def ...string) {
 	if key == "" {
 		return
 	}
-	f.Accesses = append(f.Accesses, Access{Base: base, Key: key, Node: n, Line: f.Line(n)})
+	a := Access{Base: base, Key: key, Node: n, Line: f.Line(n)}
+	if len(def) > 0 {
+		a.Default = def[0]
+	}
+	f.Accesses = append(f.Accesses, a)
 }
 
 // AddAssign records an assignment to a member.
@@ -195,7 +209,7 @@ func (f *File) HasImport(prefixes ...string) bool {
 		ok, done := f.importOK[p]
 		if !done {
 			for _, im := range f.Imports {
-				if im.Path == p || strings.HasPrefix(im.Path, p) {
+				if underPrefix(im.Path, p) {
 					ok = true
 					break
 				}
@@ -287,4 +301,21 @@ func (f *File) Plain(v Value) string {
 		}
 	}
 	return v.Text
+}
+
+// underPrefix reports whether an import path is prefix or sits below it:
+// "redis.asyncio" and "@aws-sdk/client-s3" count, "redisx" does not. A
+// prefix ending in "/" or "." matches anything below it.
+func underPrefix(path, prefix string) bool {
+	if !strings.HasPrefix(path, prefix) {
+		return false
+	}
+	if len(path) == len(prefix) || strings.HasSuffix(prefix, "/") || strings.HasSuffix(prefix, ".") || strings.HasSuffix(prefix, "-") {
+		return true
+	}
+	switch path[len(prefix)] {
+	case '/', '.', '_', ':', '\\':
+		return true
+	}
+	return false
 }

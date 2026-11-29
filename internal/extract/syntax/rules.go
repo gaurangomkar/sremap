@@ -113,6 +113,8 @@ type Rule struct {
 
 func matchPattern(p string, c *Call) bool {
 	switch {
+	case p == "*":
+		return true
 	case strings.HasPrefix(p, "^"):
 		return c.Callee == p[1:]
 	case strings.HasPrefix(p, "*."):
@@ -274,6 +276,9 @@ func (r *Rule) fact(f *File, c *Call) {
 	name := r.Label
 	if v, ok := f.Lookup(c, r.Name); ok {
 		s, dyn := f.Show(v)
+		if v.Kind == List && len(v.Items) > 0 {
+			s, dyn = strings.Join(f.ListStrings(v), ","), v.Dynamic
+		}
 		if r.Kind == inventory.KindResilience {
 			s, dyn = f.Plain(v), false
 		}
@@ -531,7 +536,7 @@ func (f *File) libFacts() {
 	for _, im := range f.Imports {
 		best := -1
 		for i, l := range f.Lang.Libs {
-			if (im.Path == l.Prefix || strings.HasPrefix(im.Path, l.Prefix)) && (best < 0 || len(l.Prefix) > len(f.Lang.Libs[best].Prefix)) {
+			if underPrefix(im.Path, l.Prefix) && (best < 0 || len(l.Prefix) > len(f.Lang.Libs[best].Prefix)) {
 				best = i
 			}
 		}
@@ -550,7 +555,11 @@ func (f *File) accessFacts() {
 	for _, a := range f.Accesses {
 		for _, b := range f.Lang.EnvBases {
 			if a.Base == b {
-				f.Fact(inventory.KindConfig, "env", a.Key, a.Base, a.Line, inventory.Declared, nil)
+				var attrs map[string]string
+				if a.Default != "" {
+					attrs = map[string]string{"default": a.Default}
+				}
+				f.Fact(inventory.KindConfig, "env", a.Key, a.Base, a.Line, inventory.Declared, attrs)
 			}
 		}
 	}

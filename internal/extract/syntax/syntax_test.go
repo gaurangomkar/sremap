@@ -91,3 +91,26 @@ func TestShort(t *testing.T) {
 		t.Errorf("Short did not clip: %d", len(got))
 	}
 }
+
+func TestUnderPrefix(t *testing.T) {
+	cases := []struct {
+		path, prefix string
+		want         bool
+	}{
+		{"redis", "redis", true},
+		{"redis.asyncio", "redis", true},
+		{"redisx", "redis", false},
+		{"express-rate-limit", "express", false},
+		{"@aws-sdk/client-s3", "@aws-sdk/", true},
+		{"@aws-sdk/client-s3", "@aws-sdk/client-", true},
+		{"psycopg_pool", "psycopg", true},
+		{"google.cloud.pubsub_v1", "google.cloud.pubsub", true},
+		{"Microsoft.Extensions.Http", "Microsoft.Extensions", true},
+		{"tokio::time", "tokio", true},
+	}
+	for _, c := range cases {
+		if got := underPrefix(c.path, c.prefix); got != c.want {
+			t.Errorf("underPrefix(%q, %q) = %v, want %v", c.path, c.prefix, got, c.want)
+		}
+	}
+}

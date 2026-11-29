@@ -26,6 +26,7 @@ const (
 	List
 	CallV
 	Ident
+	Func // a lambda or function literal
 )
 
 // Value is a literal or expression found in an argument.
@@ -96,10 +97,11 @@ func (c *Call) Positional() []Value {
 // Access is a keyed read from a well-known object, such as
 // os.environ["X"], process.env.X or ENV["X"].
 type Access struct {
-	Base string
-	Key  string
-	Node *ts.Node
-	Line int
+	Base    string
+	Key     string
+	Default string // fallback written next to the read, e.g. X ?? "d"
+	Node    *ts.Node
+	Line    int
 }
 
 // Assign is an assignment to a member, such as client.Timeout = ... or
