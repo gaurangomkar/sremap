@@ -121,7 +121,7 @@ var rules = []syntax.Rule{
 	Ep("grpc", "grpc.health.v1.Health", "health", "grpc_health.v1.health.HealthServicer", "grpc_health.v1.health.aio.HealthServicer"),
 
 	// databases, caches, queues. Connection strings are never shown.
-	Dep("postgres", "psycopg2", "psycopg2.connect", "psycopg2.pool.SimpleConnectionPool", "psycopg2.pool.ThreadedConnectionPool"),
+	Dep("postgres", "psycopg2", "psycopg2.connect", "psycopg2.pool.SimpleConnectionPool", "psycopg2.pool.ThreadedConnectionPool").N(K("host")),
 	Dep("postgres", "psycopg", "psycopg.connect", "psycopg.AsyncConnection.connect", "psycopg_pool.ConnectionPool", "psycopg_pool.AsyncConnectionPool"),
 	Dep("postgres", "asyncpg", "asyncpg.connect", "asyncpg.create_pool"),
 	Dep("mysql", "MySQL", "pymysql.connect", "mysql.connector.connect", "aiomysql.connect", "aiomysql.create_pool", "MySQLdb.connect"),
