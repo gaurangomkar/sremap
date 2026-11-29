@@ -86,7 +86,7 @@ func Markdown(w io.Writer, inv *inventory.Inventory, opt Options) error {
 	} else {
 		p("| Type | What | Where |\n|---|---|---|\n")
 		for _, f := range ents {
-			p("| main package | %s | %s |\n", code(f.Name), cite(base, f.Location))
+			p("| %s | %s | %s |\n", entryLabel(f), code(f.Name), cite(base, f.Location))
 		}
 		for _, f := range lis {
 			p("| %s listener | %s via %s | %s |\n", f.Category, code(f.Name), code(f.Detail), cite(base, f.Location))
@@ -234,6 +234,17 @@ func Markdown(w io.Writer, inv *inventory.Inventory, opt Options) error {
 	}
 	_, err := io.WriteString(w, b.String())
 	return err
+}
+
+func entryLabel(f inventory.Fact) string {
+	switch {
+	case f.Category == "app":
+		return "app object"
+	case f.Detail == "func main":
+		return "main package"
+	default:
+		return "main"
+	}
 }
 
 func catIs(c string) func(inventory.Fact) bool {
