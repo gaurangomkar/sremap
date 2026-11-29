@@ -1,0 +1,24 @@
+{
+  "name": "checkout",
+  "version": "1.4.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "worker": "node src/worker.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.650.0",
+    "amqplib": "^0.10.4",
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "ioredis": "^5.4.1",
+    "kafkajs": "^2.2.4",
+    "opossum": "^8.1.4",
+    "pg": "^8.13.0",
+    "pino": "^9.4.0",
+    "prom-client": "^15.1.3"
+  }
+}

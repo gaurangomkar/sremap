@@ -1,0 +1,613 @@
+{
+  "tool": "sremap",
+  "version": "example",
+  "service": "node-checkout",
+  "root": "node-checkout",
+  "languages": {
+    "JavaScript": 1,
+    "TypeScript": 9
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "config-lib",
+      "name": "dotenv",
+      "detail": "dotenv/config",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/config.ts",
+        "line": 1
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "PORT",
+      "detail": "process.env",
+      "attrs": {
+        "default": "8080"
+      },
+      "location": {
+        "file": "src/config.ts",
+        "line": 4
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "PGHOST",
+      "detail": "process.env",
+      "attrs": {
+        "default": "localhost"
+      },
+      "location": {
+        "file": "src/config.ts",
+        "line": 5
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_HOST",
+      "detail": "process.env",
+      "attrs": {
+        "default": "localhost"
+      },
+      "location": {
+        "file": "src/config.ts",
+        "line": 6
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "KAFKA_BROKERS",
+      "detail": "process.env",
+      "attrs": {
+        "default": "localhost:9092"
+      },
+      "location": {
+        "file": "src/config.ts",
+        "line": 7
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "INVENTORY_URL",
+      "detail": "process.env",
+      "attrs": {
+        "default": "http://inventory:8080"
+      },
+      "location": {
+        "file": "src/config.ts",
+        "line": 8
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ORDER_QUEUE_URL",
+      "detail": "process.env",
+      "location": {
+        "file": "src/config.ts",
+        "line": 9
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "AWS_REGION",
+      "detail": "process.env",
+      "location": {
+        "file": "src/events.ts",
+        "line": 8
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "prefetch",
+      "detail": "messages to fetch at once",
+      "attrs": {
+        "default": "10"
+      },
+      "location": {
+        "file": "src/worker.js",
+        "line": 5
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "javascript"
+    },
+    {
+      "kind": "config",
+      "category": "flag",
+      "name": "queue",
+      "detail": "queue to consume",
+      "attrs": {
+        "default": "emails"
+      },
+      "location": {
+        "file": "src/worker.js",
+        "line": 6
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "javascript"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "RABBITMQ_URL",
+      "detail": "process.env",
+      "location": {
+        "file": "src/worker.js",
+        "line": 10
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "javascript"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "{config.redisHost}",
+      "detail": "ioredis",
+      "attrs": {
+        "call": "ioredis",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/cache.ts",
+        "line": 4
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{config.inventoryUrl}",
+      "detail": "axios.create",
+      "attrs": {
+        "call": "axios.create",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/clients/inventory.ts",
+        "line": 5
+      },
+      "package": "src/clients",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "https://api.taxvendor.example/v2/quote",
+      "detail": "axios.post",
+      "attrs": {
+        "call": "axios.post"
+      },
+      "location": {
+        "file": "src/clients/tax.ts",
+        "line": 5
+      },
+      "package": "src/clients",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "{config.databaseHost}",
+      "detail": "pg.Pool",
+      "attrs": {
+        "call": "pg.Pool",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/db.ts",
+        "line": 4
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "{config.kafkaBrokers}",
+      "detail": "kafkajs.Kafka",
+      "attrs": {
+        "call": "kafkajs.Kafka",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/events.ts",
+        "line": 5
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "dependency",
+      "category": "aws",
+      "name": "AWS SDK: sqs",
+      "detail": "@aws-sdk/client-sqs.SQSClient",
+      "attrs": {
+        "call": "@aws-sdk/client-sqs.SQSClient"
+      },
+      "location": {
+        "file": "src/events.ts",
+        "line": 8
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "dependency",
+      "category": "amqp",
+      "name": "{process.env.RABBITMQ_URL}",
+      "detail": "amqplib.connect",
+      "attrs": {
+        "call": "amqplib.connect",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/worker.js",
+        "line": 10
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "javascript"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/livez",
+      "detail": "GET /livez",
+      "attrs": {
+        "method": "GET",
+        "register": "app.get",
+        "role": "liveness"
+      },
+      "location": {
+        "file": "src/index.ts",
+        "line": 13
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/readyz",
+      "detail": "GET /readyz",
+      "attrs": {
+        "method": "GET",
+        "register": "app.get",
+        "role": "readiness"
+      },
+      "location": {
+        "file": "src/index.ts",
+        "line": 14
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/metrics",
+      "detail": "GET /metrics",
+      "attrs": {
+        "method": "GET",
+        "register": "app.get",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "src/index.ts",
+        "line": 18
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/checkout",
+      "detail": "POST /checkout",
+      "attrs": {
+        "method": "POST",
+        "register": "checkout.post",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/routes/checkout.ts",
+        "line": 11
+      },
+      "package": "src/routes",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/checkout/:id",
+      "detail": "GET /checkout/:id",
+      "attrs": {
+        "method": "GET",
+        "register": "checkout.get",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/routes/checkout.ts",
+        "line": 23
+      },
+      "package": "src/routes",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "app",
+      "name": "src/index.ts",
+      "detail": "express",
+      "attrs": {
+        "call": "express"
+      },
+      "location": {
+        "file": "src/index.ts",
+        "line": 10
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "{config.port}",
+      "detail": "app.listen",
+      "attrs": {
+        "call": "app.listen",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/index.ts",
+        "line": 26
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "checkout_completed_total",
+      "detail": "Checkouts that reached payment.",
+      "attrs": {
+        "labels": "result",
+        "type": "counter"
+      },
+      "location": {
+        "file": "src/metrics.ts",
+        "line": 5
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "checkout_inventory_request_seconds",
+      "detail": "Latency of calls to the inventory service.",
+      "attrs": {
+        "type": "histogram"
+      },
+      "location": {
+        "file": "src/metrics.ts",
+        "line": 11
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "2",
+      "detail": "ioredis maxRetriesPerRequest",
+      "attrs": {
+        "field": "maxRetriesPerRequest"
+      },
+      "location": {
+        "file": "src/cache.ts",
+        "line": 7
+      },
+      "package": "src",
+      "confidence": "heuristic",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "200",
+      "detail": "ioredis commandTimeout",
+      "attrs": {
+        "field": "commandTimeout"
+      },
+      "location": {
+        "file": "src/cache.ts",
+        "line": 8
+      },
+      "package": "src",
+      "confidence": "heuristic",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "1500",
+      "detail": "axios.create timeout",
+      "attrs": {
+        "field": "timeout"
+      },
+      "location": {
+        "file": "src/clients/inventory.ts",
+        "line": 5
+      },
+      "package": "src/clients",
+      "confidence": "heuristic",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "resilience",
+      "category": "circuit-breaker",
+      "name": "50",
+      "detail": "opossum",
+      "attrs": {
+        "call": "opossum"
+      },
+      "location": {
+        "file": "src/clients/inventory.ts",
+        "line": 12
+      },
+      "package": "src/clients",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "30000",
+      "detail": "pg.Pool idleTimeoutMillis",
+      "attrs": {
+        "field": "idleTimeoutMillis"
+      },
+      "location": {
+        "file": "src/db.ts",
+        "line": 7
+      },
+      "package": "src",
+      "confidence": "heuristic",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "2000",
+      "detail": "pg.Pool connectionTimeoutMillis",
+      "attrs": {
+        "field": "connectionTimeoutMillis"
+      },
+      "location": {
+        "file": "src/db.ts",
+        "line": 8
+      },
+      "package": "src",
+      "confidence": "heuristic",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "65000",
+      "detail": "server.keepAliveTimeout",
+      "attrs": {
+        "field": "keepAliveTimeout"
+      },
+      "location": {
+        "file": "src/index.ts",
+        "line": 27
+      },
+      "package": "src",
+      "confidence": "heuristic",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "pino",
+      "detail": "pino",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/index.ts",
+        "line": 2
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prom-client",
+      "detail": "prom-client",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/metrics.ts",
+        "line": 1
+      },
+      "package": "src",
+      "confidence": "declared",
+      "extractor": "typescript"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "http-client-no-timeout",
+      "severity": "low",
+      "message": "axios.post is called without a timeout and this client has no default, so a slow upstream can hang it forever.",
+      "location": {
+        "file": "src/clients/tax.ts",
+        "line": 5
+      },
+      "package": "src/clients"
+    },
+    {
+      "rule": "no-tracing",
+      "severity": "info",
+      "message": "No tracing library was found. Following a request across services will rely on logs."
+    }
+  ]
+}
