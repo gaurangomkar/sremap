@@ -1,0 +1,716 @@
+{
+  "tool": "sremap",
+  "version": "example",
+  "service": "jvm-payments",
+  "root": "jvm-payments",
+  "languages": {
+    "JVM config": 2,
+    "Java": 4,
+    "Kotlin": 1
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "acquirer.base-url",
+      "detail": "@Value",
+      "attrs": {
+        "source": "@Value"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/AcquirerClient.java",
+        "line": 15
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REFUND_BATCH_SIZE",
+      "detail": "System.getenv",
+      "attrs": {
+        "call": "System.getenv",
+        "default": "50"
+      },
+      "location": {
+        "file": "src/main/kotlin/com/shop/payments/RefundListener.kt",
+        "line": 8
+      },
+      "package": "src/main/kotlin/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "kotlin"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "PORT",
+      "detail": "referenced from server.port",
+      "attrs": {
+        "default": "8080",
+        "key": "server.port"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 2
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_HOST",
+      "detail": "referenced from spring.datasource.url",
+      "attrs": {
+        "default": "localhost",
+        "key": "spring.datasource.url"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 9
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_USER",
+      "detail": "referenced from spring.datasource.username",
+      "attrs": {
+        "default": "payments",
+        "key": "spring.datasource.username"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 10
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "DB_PASSWORD",
+      "detail": "referenced from spring.datasource.password",
+      "attrs": {
+        "key": "spring.datasource.password"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 11
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "KAFKA_BROKERS",
+      "detail": "referenced from spring.kafka.bootstrap-servers",
+      "attrs": {
+        "default": "localhost:9092",
+        "key": "spring.kafka.bootstrap-servers"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 16
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_HOST",
+      "detail": "referenced from spring.data.redis.host",
+      "attrs": {
+        "default": "localhost",
+        "key": "spring.data.redis.host"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 19
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "ACQUIRER_URL",
+      "detail": "referenced from acquirer.base-url",
+      "attrs": {
+        "default": "https://acquirer.example.com",
+        "key": "acquirer.base-url"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 46
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "RestTemplate/RestClient",
+      "detail": "org.springframework.web.client.RestTemplate",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/AcquirerClient.java",
+        "line": 9
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "https://fx.example.com/latest?from={from}&to={to}",
+      "detail": "rest.getForObject",
+      "attrs": {
+        "call": "rest.getForObject",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/FxRates.java",
+        "line": 12
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "Spring Kafka",
+      "detail": "org.springframework.kafka.core.KafkaTemplate",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 6
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "topic payments.refund-requested",
+      "detail": "org.springframework.kafka.annotation.KafkaListener",
+      "attrs": {
+        "call": "org.springframework.kafka.annotation.KafkaListener"
+      },
+      "location": {
+        "file": "src/main/kotlin/com/shop/payments/RefundListener.kt",
+        "line": 10
+      },
+      "package": "src/main/kotlin/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "kotlin"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "localhost:5432",
+      "detail": "spring.datasource.url",
+      "attrs": {
+        "key": "spring.datasource.url"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 9
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "localhost:9092",
+      "detail": "spring.kafka.bootstrap-servers",
+      "attrs": {
+        "key": "spring.kafka.bootstrap-servers"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 16
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "localhost",
+      "detail": "spring.data.redis.host",
+      "attrs": {
+        "key": "spring.data.redis.host"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 19
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "https://acquirer.example.com",
+      "detail": "acquirer.base-url",
+      "attrs": {
+        "key": "acquirer.base-url"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 46
+      },
+      "package": "src/main/resources",
+      "confidence": "heuristic",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/actuator/health",
+      "detail": "GET /actuator/health",
+      "attrs": {
+        "method": "GET",
+        "register": "spring-boot-starter-actuator",
+        "role": "health"
+      },
+      "location": {
+        "file": "pom.xml",
+        "line": 19
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/actuator/prometheus",
+      "detail": "GET /actuator/prometheus",
+      "attrs": {
+        "method": "GET",
+        "register": "micrometer-registry-prometheus",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "pom.xml",
+        "line": 23
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/payments",
+      "detail": "POST /api/payments",
+      "attrs": {
+        "method": "POST",
+        "register": "PostMapping",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 31
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/payments/{id}",
+      "detail": "GET /api/payments/{id}",
+      "attrs": {
+        "method": "GET",
+        "register": "GetMapping",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 39
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/actuator/health/liveness",
+      "detail": "GET /actuator/health/liveness",
+      "attrs": {
+        "method": "GET",
+        "register": "management.endpoint.health.probes.enabled",
+        "role": "liveness"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 32
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/actuator/health/readiness",
+      "detail": "GET /actuator/health/readiness",
+      "attrs": {
+        "method": "GET",
+        "register": "management.endpoint.health.probes.enabled",
+        "role": "readiness"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 32
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "app",
+      "name": "src/main/java/com/shop/payments/PaymentsApplication.java",
+      "detail": "org.springframework.boot.autoconfigure.SpringBootApplication",
+      "attrs": {
+        "call": "org.springframework.boot.autoconfigure.SpringBootApplication"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentsApplication.java",
+        "line": 6
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "main",
+      "name": "src/main/java/com/shop/payments/PaymentsApplication.java",
+      "detail": "static void main",
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentsApplication.java",
+        "line": 8
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "8080",
+      "detail": "server.port",
+      "attrs": {
+        "key": "server.port"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 2
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "9090",
+      "detail": "management.server.port (actuator)",
+      "attrs": {
+        "key": "management.server.port"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 24
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "metric",
+      "category": "micrometer",
+      "name": "payments.authorized",
+      "detail": "Payments the acquirer approved",
+      "attrs": {
+        "labels": "currency",
+        "type": "counter"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 22
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "metric",
+      "category": "micrometer",
+      "name": "payments.acquirer.latency",
+      "detail": "Time spent waiting on the acquirer",
+      "attrs": {
+        "type": "timer"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 26
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "Duration.ofSeconds(1)",
+      "detail": "builder.rootUri(...).setConnectTimeout",
+      "location": {
+        "file": "src/main/java/com/shop/payments/AcquirerClient.java",
+        "line": 18
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "heuristic",
+      "extractor": "java"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "Duration.ofSeconds(3)",
+      "detail": "builder.rootUri(...).setReadTimeout",
+      "location": {
+        "file": "src/main/java/com/shop/payments/AcquirerClient.java",
+        "line": 19
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "heuristic",
+      "extractor": "java"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "acquirer",
+      "detail": "io.github.resilience4j.retry.annotation.Retry",
+      "attrs": {
+        "call": "io.github.resilience4j.retry.annotation.Retry"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/AcquirerClient.java",
+        "line": 23
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "resilience",
+      "category": "circuit-breaker",
+      "name": "acquirer",
+      "detail": "io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker",
+      "attrs": {
+        "call": "io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/AcquirerClient.java",
+        "line": 24
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "2000",
+      "detail": "spring.datasource.hikari.connection-timeout",
+      "attrs": {
+        "key": "spring.datasource.hikari.connection-timeout"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 14
+      },
+      "package": "src/main/resources",
+      "confidence": "heuristic",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "500ms",
+      "detail": "spring.data.redis.timeout",
+      "attrs": {
+        "key": "spring.data.redis.timeout"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 20
+      },
+      "package": "src/main/resources",
+      "confidence": "heuristic",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "resilience",
+      "category": "circuit-breaker",
+      "name": "acquirer failure-rate-threshold=50",
+      "detail": "resilience4j.circuitbreaker.instances.acquirer.failure-rate-threshold",
+      "attrs": {
+        "instance": "acquirer"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 38
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "resilience",
+      "category": "circuit-breaker",
+      "name": "acquirer wait-duration-in-open-state=30s",
+      "detail": "resilience4j.circuitbreaker.instances.acquirer.wait-duration-in-open-state",
+      "attrs": {
+        "instance": "acquirer"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 39
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "acquirer max-attempts=3",
+      "detail": "resilience4j.retry.instances.acquirer.max-attempts",
+      "attrs": {
+        "instance": "acquirer"
+      },
+      "location": {
+        "file": "src/main/resources/application.yml",
+        "line": 43
+      },
+      "package": "src/main/resources",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Micrometer Prometheus registry",
+      "detail": "micrometer-registry-prometheus",
+      "location": {
+        "file": "pom.xml",
+        "line": 23
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "jvm-config"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Micrometer",
+      "detail": "io.micrometer.core.instrument.Counter",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 3
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Micrometer",
+      "detail": "io.micrometer.core.instrument.MeterRegistry",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 4
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "Micrometer",
+      "detail": "io.micrometer.core.instrument.Timer",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/main/java/com/shop/payments/PaymentController.java",
+        "line": 5
+      },
+      "package": "src/main/java/com/shop/payments",
+      "confidence": "declared",
+      "extractor": "java"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "http-client-no-timeout",
+      "severity": "medium",
+      "message": "new RestTemplate() has no connect or read timeout, so a slow upstream can hang the calling thread forever. Build it with RestTemplateBuilder and set timeouts.",
+      "location": {
+        "file": "src/main/java/com/shop/payments/FxRates.java",
+        "line": 9
+      },
+      "package": "src/main/java/com/shop/payments"
+    },
+    {
+      "rule": "no-logging-library",
+      "severity": "info",
+      "message": "No logging library was found (log/slog, zap, zerolog, logrus, go-kit log and others are recognised)."
+    },
+    {
+      "rule": "no-tracing",
+      "severity": "info",
+      "message": "No tracing library was found. Following a request across services will rely on logs."
+    }
+  ]
+}
