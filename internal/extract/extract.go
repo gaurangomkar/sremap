@@ -42,3 +42,9 @@ type Extractor interface {
 	// the scanner records it as a warning and carries on.
 	Extract(ctx context.Context, f File) (Result, error)
 }
+
+// Patterned is implemented by extractors that can list the files they
+// read, for `sremap languages`.
+type Patterned interface {
+	Patterns() []string
+}

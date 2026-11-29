@@ -231,3 +231,6 @@ func ConnTarget(name, v string) (cat, target string) {
 	}
 	return cat, host
 }
+
+// Patterns lists the files the appsettings extractor reads.
+func (*Config) Patterns() []string { return []string{"appsettings*.json"} }

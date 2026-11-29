@@ -299,3 +299,8 @@ func (r *cfgResult) manifest() {
 		}
 	}
 }
+
+// Patterns lists the files the JVM config extractor reads.
+func (*Config) Patterns() []string {
+	return []string{"application*.properties", "application*.yml", "bootstrap*.yml", "pom.xml", "build.gradle", "build.gradle.kts"}
+}

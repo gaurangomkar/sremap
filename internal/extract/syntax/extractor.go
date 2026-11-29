@@ -193,3 +193,12 @@ func (f *File) apply() {
 	}
 	f.libFacts()
 }
+
+// Patterns lists the file patterns this language reads.
+func (e *Extractor) Patterns() []string {
+	var out []string
+	for _, x := range e.L.Exts {
+		out = append(out, "*"+x)
+	}
+	return append(out, e.L.Files...)
+}

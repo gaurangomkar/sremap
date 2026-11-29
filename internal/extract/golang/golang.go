@@ -383,3 +383,6 @@ func (fc *fileCtx) entrypoint() {
 }
 
 // stubs filled in by the other files in this package.
+
+// Patterns lists the files the Go extractor reads.
+func (e *Extractor) Patterns() []string { return []string{"*.go"} }
