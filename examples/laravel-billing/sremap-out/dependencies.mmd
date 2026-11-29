@@ -1,0 +1,21 @@
+graph LR
+  svc["laravel-billing"]
+  clients(("clients")) -->|"api, health, metrics"| svc
+  p0["app/Jobs"]
+  svc --> p0
+  p0 --> d0
+  p0 --> d1
+  p1["app/Services"]
+  svc --> p1
+  p1 --> d2
+  p1 --> d3
+  p2["config"]
+  svc --> p2
+  p2 --> d4
+  p2 --> d5
+  d0[("Laravel queue<br/>queue")]
+  d1[("billing<br/>queue")]
+  d2[("services.gateway.url<br/>http")]
+  d3[("HTTP (target from runtime config)<br/>http")]
+  d4[("POSTGRES (target from runtime config)<br/>postgres")]
+  d5[("REDIS (target from runtime config)<br/>redis")]
