@@ -15,6 +15,7 @@ import (
 
 	"github.com/gaurangomkar/sremap/internal/extract"
 	"github.com/gaurangomkar/sremap/internal/extract/golang"
+	"github.com/gaurangomkar/sremap/internal/extract/javascript"
 	"github.com/gaurangomkar/sremap/internal/extract/python"
 	"github.com/gaurangomkar/sremap/internal/gaps"
 	"github.com/gaurangomkar/sremap/internal/inventory"
@@ -41,6 +42,8 @@ func Default() *extract.Registry {
 	return extract.NewRegistry(
 		golang.New(),
 		python.New(),
+		javascript.NewTypeScript(),
+		javascript.NewJavaScript(),
 	)
 }
 
