@@ -17,7 +17,7 @@ func TestDetectors(t *testing.T) {
 		{Name: "handle func health", Src: "package main\nimport \"net/http\"\nfunc main() { http.HandleFunc(\"/healthz\", h) }\n",
 			Want: []string{"3 endpoint/http /healthz"}, Attrs: map[string]string{"endpoint/http /healthz|role": "health"}},
 		{Name: "sql open", Src: "package main\nimport \"database/sql\"\nfunc f() { sql.Open(\"postgres\", \"postgres://u:hunter2@db/app\") }\n",
-			Want: []string{"3 dependency/sql postgres"}, Not: []string{"*hunter2*"}},
+			Want: []string{"3 dependency/postgres postgres"}, Not: []string{"*hunter2*"}},
 		{Name: "redis", Src: "package main\nimport \"github.com/redis/go-redis/v9\"\nvar r = redis.NewClient(&redis.Options{Addr: \"cache:6379\", MaxRetries: 3})\n",
 			Want: []string{"dependency/redis cache:6379"}},
 		{Name: "grpc dial", Src: "package main\nimport \"google.golang.org/grpc\"\nfunc f() { grpc.Dial(\"inventory:9090\") }\n", Want: []string{"dependency/grpc inventory:9090"}},
