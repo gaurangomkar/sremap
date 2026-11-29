@@ -1,6 +1,7 @@
 package render
 
 import (
+	"regexp"
 	"sort"
 	"strings"
 
@@ -58,18 +59,54 @@ func filter(facts []inventory.Fact, keep func(inventory.Fact) bool) []inventory.
 func isDynamic(f inventory.Fact) bool { return f.Attrs["dynamic"] == "true" }
 
 // depLabel is the name used for a dependency in tables and the diagram.
-// Runtime targets (URLs built from config) collapse into one label per
-// client type.
+// A URL with a literal host shows the host even when the path is built at
+// runtime; a target read from an env var names the variable; anything
+// else built at runtime collapses into one label per kind of store.
 func depLabel(f inventory.Fact) string {
-	if isDynamic(f) {
-		return strings.ToUpper(f.Category) + " (target from runtime config)"
-	}
 	if f.Category == "http" || f.Category == "grpc" {
-		if h := host(f.Name); h != "" {
+		if h := host(f.Name); h != "" && !strings.ContainsAny(h, "{}") {
 			return h
 		}
 	}
+	if isDynamic(f) {
+		if v := envRef(f); v != "" {
+			return storeName(f.Category) + " (host from " + v + ")"
+		}
+		return storeName(f.Category) + " (target from runtime config)"
+	}
 	return f.Name
+}
+
+// envRef returns the env var a dynamic target comes from, if it is plain.
+func envRef(f inventory.Fact) string {
+	if v := f.Attrs["env"]; v != "" {
+		return v
+	}
+	n := strings.TrimSuffix(strings.TrimPrefix(f.Name, "{"), "}")
+	if n != f.Name && envName.MatchString(n) {
+		return n
+	}
+	return ""
+}
+
+var envName = regexp.MustCompile(`^[A-Z][A-Z0-9_]+$`)
+
+var storeNames = map[string]string{
+	"http": "HTTP", "grpc": "gRPC", "postgres": "PostgreSQL", "mysql": "MySQL", "sqlite": "SQLite",
+	"sql": "SQL database", "redis": "Redis", "memcached": "Memcached", "mongodb": "MongoDB",
+	"kafka": "Kafka", "amqp": "RabbitMQ", "nats": "NATS", "queue": "Queue", "pubsub": "Pub/Sub",
+	"aws": "AWS", "gcp": "Google Cloud", "elasticsearch": "Elasticsearch", "cassandra": "Cassandra",
+	"smtp": "SMTP", "datastore": "Data store", "clickhouse": "ClickHouse", "snowflake": "Snowflake",
+}
+
+func storeName(cat string) string {
+	if n, ok := storeNames[cat]; ok {
+		return n
+	}
+	if cat == "" {
+		return "Dependency"
+	}
+	return strings.ToUpper(cat[:1]) + cat[1:]
 }
 
 func host(u string) string {
