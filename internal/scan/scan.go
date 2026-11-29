@@ -204,6 +204,7 @@ func Run(ctx context.Context, root string, opt Options) (*inventory.Inventory, e
 	}
 	inv.Warnings = warnings
 
+	tidy(inv)
 	gaps.Apply(inv)
 	inv.Sort()
 	sortStrings(inv.Warnings)
