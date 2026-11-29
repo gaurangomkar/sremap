@@ -16,6 +16,7 @@ import (
 	"github.com/gaurangomkar/sremap/internal/extract"
 	"github.com/gaurangomkar/sremap/internal/extract/golang"
 	"github.com/gaurangomkar/sremap/internal/extract/javascript"
+	"github.com/gaurangomkar/sremap/internal/extract/jvm"
 	"github.com/gaurangomkar/sremap/internal/extract/python"
 	"github.com/gaurangomkar/sremap/internal/gaps"
 	"github.com/gaurangomkar/sremap/internal/inventory"
@@ -44,6 +45,9 @@ func Default() *extract.Registry {
 		python.New(),
 		javascript.NewTypeScript(),
 		javascript.NewJavaScript(),
+		jvm.NewJava(),
+		jvm.NewConfig(), // before Kotlin, so build.gradle.kts lands here
+		jvm.NewKotlin(),
 	)
 }
 

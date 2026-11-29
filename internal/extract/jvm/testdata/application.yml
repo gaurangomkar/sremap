@@ -1,0 +1,25 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:db}:5432/orders?user=app&password=secret
+    hikari:
+      connection-timeout: 3000
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:kafka:9092}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+resilience4j:
+  retry:
+    instances:
+      payments:
+        max-attempts: 3
+payments:
+  base-url: https://payments.example.com
