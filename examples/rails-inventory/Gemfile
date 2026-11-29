@@ -1,0 +1,12 @@
+source "https://rubygems.org"
+
+gem "rails", "~> 7.1"
+gem "pg"
+gem "puma"
+gem "redis"
+gem "sidekiq"
+gem "faraday"
+gem "faraday-retry"
+gem "prometheus-client"
+gem "lograge"
+gem "flipper"

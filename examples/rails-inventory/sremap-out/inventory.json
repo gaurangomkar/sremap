@@ -1,0 +1,618 @@
+{
+  "tool": "sremap",
+  "version": "example",
+  "service": "rails-inventory",
+  "root": "rails-inventory",
+  "languages": {
+    "Ruby": 10
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "feature-flag-lib",
+      "name": "Flipper",
+      "detail": "flipper",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "Gemfile",
+        "line": 12
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "SUPPLIER_URL",
+      "detail": "ENV.fetch",
+      "attrs": {
+        "call": "ENV.fetch",
+        "default": "https://api.supplier.example.com"
+      },
+      "location": {
+        "file": "app/clients/supplier_client.rb",
+        "line": 2
+      },
+      "package": "app/clients",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "feature-flag",
+      "name": "auto_restock",
+      "detail": "Flipper.enabled?",
+      "attrs": {
+        "call": "Flipper.enabled?"
+      },
+      "location": {
+        "file": "app/jobs/restock_job.rb",
+        "line": 6
+      },
+      "package": "app/jobs",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "feature-flag-lib",
+      "name": "Flipper",
+      "detail": "Flipper",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "app/jobs/restock_job.rb",
+        "line": 6
+      },
+      "package": "app/jobs",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_URL",
+      "detail": "ENV.fetch",
+      "attrs": {
+        "call": "ENV.fetch",
+        "default": "redis://localhost:6379/1"
+      },
+      "location": {
+        "file": "config/initializers/sidekiq.rb",
+        "line": 2
+      },
+      "package": "config/initializers",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "REDIS_URL",
+      "detail": "ENV.fetch",
+      "attrs": {
+        "call": "ENV.fetch",
+        "default": "redis://localhost:6379/1"
+      },
+      "location": {
+        "file": "config/initializers/sidekiq.rb",
+        "line": 6
+      },
+      "package": "config/initializers",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "RAILS_MAX_THREADS",
+      "detail": "ENV.fetch",
+      "attrs": {
+        "call": "ENV.fetch",
+        "default": "5"
+      },
+      "location": {
+        "file": "config/puma.rb",
+        "line": 1
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "PORT",
+      "detail": "ENV.fetch",
+      "attrs": {
+        "call": "ENV.fetch",
+        "default": "3000"
+      },
+      "location": {
+        "file": "config/puma.rb",
+        "line": 3
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "RAILS_ENV",
+      "detail": "ENV.fetch",
+      "attrs": {
+        "call": "ENV.fetch",
+        "default": "development"
+      },
+      "location": {
+        "file": "config/puma.rb",
+        "line": 4
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "pg",
+      "detail": "pg",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "Gemfile",
+        "line": 4
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "redis-rb",
+      "detail": "redis",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "Gemfile",
+        "line": 6
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "queue",
+      "name": "Sidekiq",
+      "detail": "sidekiq",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "Gemfile",
+        "line": 7
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "Faraday",
+      "detail": "faraday",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "Gemfile",
+        "line": 8
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "https://api.supplier.example.com",
+      "detail": "Faraday",
+      "attrs": {
+        "call": "Faraday"
+      },
+      "location": {
+        "file": "app/clients/supplier_client.rb",
+        "line": 5
+      },
+      "package": "app/clients",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "http://warehouse.internal:8080",
+      "detail": "Faraday",
+      "attrs": {
+        "call": "Faraday"
+      },
+      "location": {
+        "file": "app/clients/warehouse_client.rb",
+        "line": 3
+      },
+      "package": "app/clients",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "queue",
+      "name": "Sidekiq job",
+      "detail": "include",
+      "attrs": {
+        "call": "include"
+      },
+      "location": {
+        "file": "app/jobs/restock_job.rb",
+        "line": 2
+      },
+      "package": "app/jobs",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "queue",
+      "name": "restock",
+      "detail": "sidekiq_options",
+      "attrs": {
+        "call": "sidekiq_options"
+      },
+      "location": {
+        "file": "app/jobs/restock_job.rb",
+        "line": 3
+      },
+      "package": "app/jobs",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "queue",
+      "name": "Sidekiq (Redis)",
+      "detail": "Sidekiq.configure_server",
+      "attrs": {
+        "call": "Sidekiq.configure_server"
+      },
+      "location": {
+        "file": "config/initializers/sidekiq.rb",
+        "line": 1
+      },
+      "package": "config/initializers",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "dependency",
+      "category": "queue",
+      "name": "Sidekiq (Redis)",
+      "detail": "Sidekiq.configure_client",
+      "attrs": {
+        "call": "Sidekiq.configure_client"
+      },
+      "location": {
+        "file": "config/initializers/sidekiq.rb",
+        "line": 5
+      },
+      "package": "config/initializers",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "endpoint",
+      "category": "metrics",
+      "name": "/metrics",
+      "detail": "use",
+      "attrs": {
+        "call": "use",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "config.ru",
+        "line": 6
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/up",
+      "detail": "GET /up",
+      "attrs": {
+        "method": "GET",
+        "register": "get",
+        "role": "health"
+      },
+      "location": {
+        "file": "config/routes.rb",
+        "line": 2
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/items",
+      "detail": "/api/items",
+      "attrs": {
+        "register": "resources",
+        "role": "api"
+      },
+      "location": {
+        "file": "config/routes.rb",
+        "line": 5
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/items/:item_id/reserve",
+      "detail": "POST /api/items/:item_id/reserve",
+      "attrs": {
+        "method": "POST",
+        "register": "post",
+        "role": "api"
+      },
+      "location": {
+        "file": "config/routes.rb",
+        "line": 6
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/stock/:sku",
+      "detail": "GET /api/stock/:sku",
+      "attrs": {
+        "method": "GET",
+        "register": "get",
+        "role": "api"
+      },
+      "location": {
+        "file": "config/routes.rb",
+        "line": 8
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "rack",
+      "name": "config.ru",
+      "detail": "run",
+      "attrs": {
+        "call": "run"
+      },
+      "location": {
+        "file": "config.ru",
+        "line": 8
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "3000",
+      "detail": "port",
+      "attrs": {
+        "call": "port"
+      },
+      "location": {
+        "file": "config/puma.rb",
+        "line": 3
+      },
+      "package": "config",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "inventory_reservations_total",
+      "detail": "Stock reservations by outcome.",
+      "attrs": {
+        "labels": "outcome",
+        "type": "counter"
+      },
+      "location": {
+        "file": "config/initializers/metrics.rb",
+        "line": 5
+      },
+      "package": "config/initializers",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "inventory_supplier_request_seconds",
+      "detail": "Time spent waiting on the supplier API.",
+      "attrs": {
+        "type": "histogram"
+      },
+      "location": {
+        "file": "config/initializers/metrics.rb",
+        "line": 11
+      },
+      "package": "config/initializers",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "1",
+      "detail": "Faraday open_timeout",
+      "attrs": {
+        "field": "open_timeout"
+      },
+      "location": {
+        "file": "app/clients/warehouse_client.rb",
+        "line": 3
+      },
+      "package": "app/clients",
+      "confidence": "heuristic",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "2",
+      "detail": "Faraday timeout",
+      "attrs": {
+        "field": "timeout"
+      },
+      "location": {
+        "file": "app/clients/warehouse_client.rb",
+        "line": 3
+      },
+      "package": "app/clients",
+      "confidence": "heuristic",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "2",
+      "detail": "f.request",
+      "attrs": {
+        "call": "f.request"
+      },
+      "location": {
+        "file": "app/clients/warehouse_client.rb",
+        "line": 4
+      },
+      "package": "app/clients",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "5",
+      "detail": "sidekiq_options retry",
+      "attrs": {
+        "field": "retry"
+      },
+      "location": {
+        "file": "app/jobs/restock_job.rb",
+        "line": 3
+      },
+      "package": "app/jobs",
+      "confidence": "heuristic",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus-client",
+      "detail": "prometheus-client",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "Gemfile",
+        "line": 10
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "Lograge",
+      "detail": "lograge",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "Gemfile",
+        "line": 11
+      },
+      "package": ".",
+      "confidence": "declared",
+      "extractor": "ruby"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus-client",
+      "detail": "Prometheus::Client",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "config/initializers/metrics.rb",
+        "line": 3
+      },
+      "package": "config/initializers",
+      "confidence": "declared",
+      "extractor": "ruby"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "tls-verify-disabled",
+      "severity": "medium",
+      "message": "TLS certificate checks are turned off here, so the connection can be intercepted. Fine in a test, risky anywhere else.",
+      "location": {
+        "file": "app/clients/supplier_client.rb",
+        "line": 5
+      },
+      "package": "app/clients"
+    },
+    {
+      "rule": "http-client-no-timeout",
+      "severity": "low",
+      "message": "This Faraday connection sets no timeout, so it falls back to the adapter default (60 seconds with Net::HTTP). That is a long time for a request to hang.",
+      "location": {
+        "file": "app/clients/supplier_client.rb",
+        "line": 5
+      },
+      "package": "app/clients"
+    },
+    {
+      "rule": "no-readiness-endpoint",
+      "severity": "low",
+      "message": "There is a health route but no separate readiness route. Traffic may reach the service before it is ready."
+    },
+    {
+      "rule": "no-tracing",
+      "severity": "info",
+      "message": "No tracing library was found. Following a request across services will rely on logs."
+    }
+  ]
+}

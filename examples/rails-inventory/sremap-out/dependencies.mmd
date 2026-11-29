@@ -1,0 +1,29 @@
+graph LR
+  svc["rails-inventory"]
+  clients(("clients")) -->|"api, health, metrics"| svc
+  p0["."]
+  svc --> p0
+  p0 --> d0
+  p0 --> d1
+  p0 --> d2
+  p0 --> d3
+  p1["app/clients"]
+  svc --> p1
+  p1 --> d4
+  p1 --> d5
+  p2["app/jobs"]
+  svc --> p2
+  p2 --> d6
+  p2 --> d7
+  p3["config/initializers"]
+  svc --> p3
+  p3 --> d8
+  d0[("pg<br/>postgres")]
+  d1[("redis-rb<br/>redis")]
+  d2[("Sidekiq<br/>queue")]
+  d3[("Faraday<br/>http")]
+  d4[("api.supplier.example.com<br/>http")]
+  d5[("warehouse.internal:8080<br/>http")]
+  d6[("Sidekiq job<br/>queue")]
+  d7[("restock<br/>queue")]
+  d8[("Sidekiq (Redis)<br/>queue")]
