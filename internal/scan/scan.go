@@ -116,6 +116,7 @@ func Run(ctx context.Context, root string, opt Options) (*inventory.Inventory, e
 		mu       sync.Mutex
 		wg       sync.WaitGroup
 		skipped  int
+		tooBig   int
 		warnings []string
 	)
 	for i := 0; i < workers; i++ {
@@ -123,6 +124,22 @@ func Run(ctx context.Context, root string, opt Options) (*inventory.Inventory, e
 		go func() {
 			defer wg.Done()
 			for j := range jobs {
+				// files are read here rather than in the walk, so reads
+				// overlap with parsing on large repos
+				src, err := os.ReadFile(j.file.AbsPath)
+				if err != nil {
+					mu.Lock()
+					warnings = append(warnings, err.Error())
+					mu.Unlock()
+					continue
+				}
+				if g, ok := j.ex.(generated); ok && !opt.IncludeGenerated && g.IsGenerated(src) {
+					mu.Lock()
+					skipped++
+					mu.Unlock()
+					continue
+				}
+				j.file.Src = src
 				res, err := j.ex.Extract(ctx, j.file)
 				mu.Lock()
 				if err != nil {
@@ -163,21 +180,15 @@ func Run(ctx context.Context, root string, opt Options) (*inventory.Inventory, e
 		if ex == nil {
 			return nil
 		}
-		src, err := os.ReadFile(p)
-		if err != nil {
+		if info, err := d.Info(); err == nil && info.Size() > MaxFileSize {
+			// bundles, vendored blobs and generated data; never worth reading
 			mu.Lock()
-			warnings = append(warnings, err.Error())
-			mu.Unlock()
-			return nil
-		}
-		if g, ok := ex.(generated); ok && !opt.IncludeGenerated && g.IsGenerated(src) {
-			mu.Lock()
-			skipped++
+			tooBig++
 			mu.Unlock()
 			return nil
 		}
 		pkg := path.Dir(rel)
-		jobs <- job{ex, extract.File{Path: rel, AbsPath: p, Package: pkg, Src: src}}
+		jobs <- job{ex, extract.File{Path: rel, AbsPath: p, Package: pkg}}
 		return nil
 	})
 	close(jobs)
@@ -188,6 +199,9 @@ func Run(ctx context.Context, root string, opt Options) (*inventory.Inventory, e
 	if skipped > 0 {
 		warnings = append(warnings, fmt.Sprintf("skipped %d generated files (use --include-generated to scan them)", skipped))
 	}
+	if tooBig > 0 {
+		warnings = append(warnings, fmt.Sprintf("skipped %d files larger than %d MB", tooBig, MaxFileSize>>20))
+	}
 	inv.Warnings = warnings
 
 	gaps.Apply(inv)
@@ -195,6 +209,10 @@ func Run(ctx context.Context, root string, opt Options) (*inventory.Inventory, e
 	sortStrings(inv.Warnings)
 	return inv, nil
 }
+
+// MaxFileSize is the largest file a scan reads. Source files past this are
+// almost always bundles or generated code.
+const MaxFileSize = 2 << 20
 
 func excluded(rel, name string, patterns []string) bool {
 	for _, pat := range patterns {
