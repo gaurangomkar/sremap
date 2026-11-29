@@ -12,7 +12,7 @@ You get three files:
 - `OPERATIONS.md`: a draft runbook plus tables for dependencies, timeouts, config, metrics, endpoints and gaps
 - `dependencies.mmd`: a Mermaid diagram of the service and its outbound dependencies
 
-Go is supported today. The extractor interface is small so other languages can be added (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+Go and Node.js (TypeScript and JavaScript) are supported today. The extractor interface is small so other languages can be added (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Install
 
@@ -160,6 +160,10 @@ Per file: `default-http-client`, `http-client-no-timeout`, `http-server-no-read-
 
 Across the repo: `no-health-endpoint`, `no-readiness-endpoint`, `no-metrics`, `no-timeouts`, `no-retry-or-breaker`, `no-tracing`, `no-logging-library`.
 
+## Node.js support
+
+The `.ts` and `.js` extractor is a regex first pass that marks every fact `heuristic`. It finds env vars, HTTP calls and timeouts, common database/queue imports, `prom-client` counters, Express/Fastify/NestJS routes and logging libraries. It skips `node_modules`, `dist`, `*.d.ts` and test files by default, and redacts credentials in URL literals.
+
 ## LLM polish (optional)
 
 With `--llm` set, sremap sends each runbook section it already wrote to a model and asks for clearer wording. The model never sees your code. If the rewrite adds or drops a citation, or adds a code span that was not in the input, sremap keeps its own text and prints a warning.
@@ -179,7 +183,7 @@ This is static analysis without type checking, so it has blind spots:
 - Calls through your own wrappers are not followed. Alertmanager's integrations (Slack, PagerDuty and so on) all go through one helper, so they show up as a single "HTTP (target from runtime config)" entry.
 - Targets that come from config files are shown as runtime targets, not hostnames.
 - Route detection is name-based and can pick up false positives on custom types with a `Get` or `Handle` method.
-- Only Go for now.
+- Node.js matching does not resolve TypeScript types or imports.
 
 ## Contributing
 

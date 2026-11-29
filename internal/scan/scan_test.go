@@ -63,6 +63,32 @@ func TestRun(t *testing.T) {
 	}
 }
 
+func TestRunNode(t *testing.T) {
+	inv, err := Run(context.Background(), "testdata/node", Options{Version: "test"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if inv.Languages["Node.js"] != 2 {
+		t.Errorf("Node.js files = %d, want 2", inv.Languages["Node.js"])
+	}
+	env := envNames(inv)
+	for _, want := range []string{"APP_PORT", "QUEUE_URL"} {
+		if !env[want] {
+			t.Errorf("%s not found", want)
+		}
+	}
+	for _, skip := range []string{"ONLY_IN_DTS", "ONLY_IN_DIST", "ONLY_IN_TEST", "ONLY_IN_NODE_MODULES"} {
+		if env[skip] {
+			t.Errorf("%s should be skipped by default", skip)
+		}
+	}
+	for _, f := range inv.Facts {
+		if f.Extractor == "node" && f.Confidence != inventory.Heuristic {
+			t.Errorf("node fact %q is not heuristic: %+v", f.Name, f)
+		}
+	}
+}
+
 func TestRunOptions(t *testing.T) {
 	inv, err := Run(context.Background(), "testdata/svc", Options{IncludeTests: true, IncludeGenerated: true, Exclude: []string{"cmd"}, Workers: 1})
 	if err != nil {

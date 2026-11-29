@@ -15,6 +15,7 @@ import (
 
 	"github.com/gaurangomkar/sremap/internal/extract"
 	"github.com/gaurangomkar/sremap/internal/extract/golang"
+	"github.com/gaurangomkar/sremap/internal/extract/node"
 	"github.com/gaurangomkar/sremap/internal/gaps"
 	"github.com/gaurangomkar/sremap/internal/inventory"
 )
@@ -37,7 +38,7 @@ type Options struct {
 // Default returns the registry with every built-in extractor. New languages
 // get added here.
 func Default() *extract.Registry {
-	return extract.NewRegistry(golang.New())
+	return extract.NewRegistry(golang.New(), node.New())
 }
 
 // skipDirs are never descended into.

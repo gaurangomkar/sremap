@@ -27,6 +27,7 @@ golangci-lint run ./...
 | `internal/inventory` | the `Fact` and `Gap` types everything else shares |
 | `internal/extract` | the `Extractor` interface and registry |
 | `internal/extract/golang` | the Go extractor, one file per area (calls, config, metrics, routes) |
+| `internal/extract/node` | the regex-based TypeScript/JavaScript extractor |
 | `internal/gaps` | repo-wide gap rules that look at all facts together |
 | `internal/scan` | walks the tree and runs extractors in parallel |
 | `internal/render` | JSON, Markdown and Mermaid output, plus the runbook template |
