@@ -1,0 +1,711 @@
+{
+  "tool": "sremap",
+  "version": "example",
+  "service": "dotnet-shipping",
+  "root": "dotnet-shipping",
+  "languages": {
+    ".NET config": 1,
+    "C#": 6
+  },
+  "facts": [
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "ConnectionStrings:Shipping",
+      "detail": "config.GetConnectionString",
+      "attrs": {
+        "call": "config.GetConnectionString"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 14
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "ConnectionStrings:Redis",
+      "detail": "config.GetConnectionString",
+      "attrs": {
+        "call": "config.GetConnectionString"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 16
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "Carrier:BaseUrl",
+      "detail": "config[...]",
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 20
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "Carrier:TimeoutSeconds",
+      "detail": "config.GetValue",
+      "attrs": {
+        "call": "config.GetValue"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 21
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "heuristic",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "env",
+      "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+      "detail": "Environment.GetEnvironmentVariable",
+      "attrs": {
+        "call": "Environment.GetEnvironmentVariable",
+        "default": "http://otel-collector:4317"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 31
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "ConnectionStrings:Shipping",
+      "detail": "config.GetConnectionString",
+      "attrs": {
+        "call": "config.GetConnectionString"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 34
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "ConnectionStrings:Redis",
+      "detail": "config.GetConnectionString",
+      "attrs": {
+        "call": "config.GetConnectionString"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 35
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "config-key",
+      "name": "Kafka:BootstrapServers",
+      "detail": "config[...]",
+      "location": {
+        "file": "src/Shipping.Api/ShipmentPublisher.cs",
+        "line": 13
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "config",
+      "category": "feature-flag",
+      "name": "BulkLabels",
+      "detail": "FeatureManagement:BulkLabels",
+      "attrs": {
+        "key": "FeatureManagement:BulkLabels"
+      },
+      "location": {
+        "file": "src/Shipping.Api/appsettings.json",
+        "line": 21
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "dotnet-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "https://printer.warehouse.local/print",
+      "detail": "_http.PostAsync",
+      "attrs": {
+        "call": "_http.PostAsync"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Clients/LabelPrinter.cs",
+        "line": 18
+      },
+      "package": "src/Shipping.Api/Clients",
+      "confidence": "heuristic",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "grpc",
+      "name": "http://rates.internal:5001",
+      "detail": "GrpcChannel.ForAddress",
+      "attrs": {
+        "call": "GrpcChannel.ForAddress"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Clients/RatesClient.cs",
+        "line": 7
+      },
+      "package": "src/Shipping.Api/Clients",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "Npgsql",
+      "detail": "o.UseNpgsql",
+      "attrs": {
+        "call": "o.UseNpgsql"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 14
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "Redis",
+      "detail": "ConnectionMultiplexer.Connect",
+      "attrs": {
+        "call": "ConnectionMultiplexer.Connect"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 16
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "HttpClient CarrierClient",
+      "detail": "builder.Services.AddHttpClient",
+      "attrs": {
+        "call": "builder.Services.AddHttpClient"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 18
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{new Uri(config[\"Carrier:BaseUrl\"]!)}",
+      "detail": "c.BaseAddress",
+      "attrs": {
+        "dynamic": "true",
+        "field": "BaseAddress"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 20
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "heuristic",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "HttpClient LabelPrinter",
+      "detail": "builder.Services.AddHttpClient",
+      "attrs": {
+        "call": "builder.Services.AddHttpClient"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 25
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "{config[\"Kafka:BootstrapServers\"]}",
+      "detail": "ProducerConfig",
+      "attrs": {
+        "call": "ProducerConfig",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "src/Shipping.Api/ShipmentPublisher.cs",
+        "line": 11
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "dependency",
+      "category": "postgres",
+      "name": "pg.shipping.internal",
+      "detail": "ConnectionStrings:Shipping",
+      "attrs": {
+        "key": "ConnectionStrings:Shipping"
+      },
+      "location": {
+        "file": "src/Shipping.Api/appsettings.json",
+        "line": 4
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "dotnet-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "redis",
+      "name": "redis.shipping.internal:6379",
+      "detail": "ConnectionStrings:Redis",
+      "attrs": {
+        "key": "ConnectionStrings:Redis"
+      },
+      "location": {
+        "file": "src/Shipping.Api/appsettings.json",
+        "line": 5
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "dotnet-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "https://api.carrier.example.com",
+      "detail": "Carrier:BaseUrl",
+      "attrs": {
+        "key": "Carrier:BaseUrl"
+      },
+      "location": {
+        "file": "src/Shipping.Api/appsettings.json",
+        "line": 13
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "heuristic",
+      "extractor": "dotnet-config"
+    },
+    {
+      "kind": "dependency",
+      "category": "kafka",
+      "name": "kafka.internal:9092",
+      "detail": "Kafka:BootstrapServers",
+      "attrs": {
+        "key": "Kafka:BootstrapServers"
+      },
+      "location": {
+        "file": "src/Shipping.Api/appsettings.json",
+        "line": 17
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "dotnet-config"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/Shipments/{id}",
+      "detail": "GET /api/Shipments/{id}",
+      "attrs": {
+        "method": "GET",
+        "register": "HttpGet",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Controllers/ShipmentsController.cs",
+        "line": 27
+      },
+      "package": "src/Shipping.Api/Controllers",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/Shipments",
+      "detail": "POST /api/Shipments",
+      "attrs": {
+        "method": "POST",
+        "register": "HttpPost",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Controllers/ShipmentsController.cs",
+        "line": 30
+      },
+      "package": "src/Shipping.Api/Controllers",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/api/Shipments/{id}/labels",
+      "detail": "POST /api/Shipments/{id}/labels",
+      "attrs": {
+        "method": "POST",
+        "register": "HttpPost",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Controllers/ShipmentsController.cs",
+        "line": 41
+      },
+      "package": "src/Shipping.Api/Controllers",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "endpoint",
+      "category": "metrics",
+      "name": "/metrics",
+      "detail": "app.MapMetrics",
+      "attrs": {
+        "call": "app.MapMetrics",
+        "role": "metrics"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 41
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/health/live",
+      "detail": "GET /health/live",
+      "attrs": {
+        "method": "GET",
+        "register": "app.MapHealthChecks",
+        "role": "liveness"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 42
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/health/ready",
+      "detail": "GET /health/ready",
+      "attrs": {
+        "method": "GET",
+        "register": "app.MapHealthChecks",
+        "role": "readiness"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 43
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "endpoint",
+      "category": "http",
+      "name": "/",
+      "detail": "GET /",
+      "attrs": {
+        "method": "GET",
+        "register": "app.MapGet",
+        "role": "api"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 45
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "app",
+      "name": "src/Shipping.Api/Program.cs",
+      "detail": "WebApplication.CreateBuilder",
+      "attrs": {
+        "call": "WebApplication.CreateBuilder"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 9
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "entrypoint",
+      "category": "main",
+      "name": "src/Shipping.Api/Program.cs",
+      "detail": "top-level statements",
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 9
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "listener",
+      "category": "http",
+      "name": "http://0.0.0.0:8080",
+      "detail": "Kestrel:Endpoints:Http:Url",
+      "attrs": {
+        "key": "Kestrel:Endpoints:Http:Url"
+      },
+      "location": {
+        "file": "src/Shipping.Api/appsettings.json",
+        "line": 9
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "dotnet-config"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "shipping_shipments_created_total",
+      "detail": "Shipments created.",
+      "attrs": {
+        "labels": "carrier",
+        "type": "counter"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Controllers/ShipmentsController.cs",
+        "line": 11
+      },
+      "package": "src/Shipping.Api/Controllers",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "metric",
+      "category": "prometheus",
+      "name": "shipping_quote_seconds",
+      "detail": "Time to get a rate quote.",
+      "attrs": {
+        "type": "histogram"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Controllers/ShipmentsController.cs",
+        "line": 15
+      },
+      "package": "src/Shipping.Api/Controllers",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "DateTime.UtcNow.AddSeconds(2)",
+      "detail": "client.QuoteAsync",
+      "attrs": {
+        "call": "client.QuoteAsync"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Clients/RatesClient.cs",
+        "line": 12
+      },
+      "package": "src/Shipping.Api/Clients",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "TimeSpan.FromSeconds(config.GetValue<int>(\"Carrier:TimeoutSeconds\"))",
+      "detail": "c.Timeout",
+      "attrs": {
+        "field": "Timeout"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 21
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "heuristic",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "resilience",
+      "category": "retry",
+      "name": "3",
+      "detail": "p.WaitAndRetryAsync",
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 23
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "heuristic",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "10000",
+      "detail": "ProducerBuilder MessageTimeoutMs",
+      "attrs": {
+        "field": "MessageTimeoutMs"
+      },
+      "location": {
+        "file": "src/Shipping.Api/ShipmentPublisher.cs",
+        "line": 15
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "heuristic",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "resilience",
+      "category": "timeout",
+      "name": "5",
+      "detail": "Carrier:TimeoutSeconds",
+      "attrs": {
+        "key": "Carrier:TimeoutSeconds"
+      },
+      "location": {
+        "file": "src/Shipping.Api/appsettings.json",
+        "line": 14
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "heuristic",
+      "extractor": "dotnet-config"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus-net",
+      "detail": "Prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Controllers/ShipmentsController.cs",
+        "line": 2
+      },
+      "package": "src/Shipping.Api/Controllers",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "telemetry",
+      "category": "tracing",
+      "name": "OpenTelemetry",
+      "detail": "OpenTelemetry.Trace",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 2
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "telemetry",
+      "category": "metrics-lib",
+      "name": "prometheus-net",
+      "detail": "Prometheus",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 4
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    },
+    {
+      "kind": "telemetry",
+      "category": "logging",
+      "name": "Serilog",
+      "detail": "Serilog",
+      "attrs": {
+        "source": "import"
+      },
+      "location": {
+        "file": "src/Shipping.Api/Program.cs",
+        "line": 5
+      },
+      "package": "src/Shipping.Api",
+      "confidence": "declared",
+      "extractor": "csharp"
+    }
+  ],
+  "gaps": [
+    {
+      "rule": "tls-verify-disabled",
+      "severity": "medium",
+      "message": "Certificate validation is switched off here, so the connection can be intercepted. Fine in a test, risky anywhere else.",
+      "location": {
+        "file": "src/Shipping.Api/Clients/LabelPrinter.cs",
+        "line": 12
+      },
+      "package": "src/Shipping.Api/Clients"
+    },
+    {
+      "rule": "plaintext-grpc",
+      "severity": "low",
+      "message": "This gRPC channel uses http://, so there is no TLS. Fine inside a mesh that adds mTLS, otherwise traffic is readable on the wire.",
+      "location": {
+        "file": "src/Shipping.Api/Clients/RatesClient.cs",
+        "line": 7
+      },
+      "package": "src/Shipping.Api/Clients"
+    }
+  ]
+}
