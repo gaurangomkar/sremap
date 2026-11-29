@@ -117,5 +117,5 @@ func noLogging(inv *inventory.Inventory) (string, bool) {
 	if inv.Count(inventory.KindEntrypoint) == 0 || hasCategory(inv, inventory.KindTelemetry, "logging") {
 		return "", false
 	}
-	return "No logging library was found (log/slog, zap, zerolog, logrus, go-kit log and others are recognised).", true
+	return "No logging library was found. sremap recognises the common ones for each language (slog, zap, structlog, winston, pino, SLF4J, Serilog, Monolog and others), so this service may be writing to stdout by hand.", true
 }
