@@ -1,12 +1,14 @@
 {
   "tool": "sremap",
-  "version": "main@3885cf5",
+  "version": "main@bc1ba65",
   "service": "alertmanager",
   "root": "alertmanager",
   "commit": "562507728c2e0b32be4aaa14599b81bf3c107d84",
   "repo_url": "https://github.com/prometheus/alertmanager",
   "languages": {
-    "Go": 185
+    "Go": 185,
+    "JavaScript": 6,
+    "TypeScript": 19
   },
   "facts": [
     {
@@ -2172,6 +2174,40 @@
       "package": "notify",
       "confidence": "declared",
       "extractor": "go"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{pathPrefix}/{API_PATH}{path}{queryString}",
+      "detail": "fetch",
+      "attrs": {
+        "call": "fetch",
+        "dynamic": "true"
+      },
+      "location": {
+        "file": "ui/mantine-ui/src/data/api.ts",
+        "line": 61
+      },
+      "package": "ui/mantine-ui/src/data",
+      "confidence": "declared",
+      "extractor": "typescript"
+    },
+    {
+      "kind": "dependency",
+      "category": "http",
+      "name": "{getAPIBaseURL(baseURI)}",
+      "detail": "@connectrpc/connect-web.createConnectTransport baseUrl",
+      "attrs": {
+        "dynamic": "true",
+        "field": "baseUrl"
+      },
+      "location": {
+        "file": "ui/mantine-ui/src/data/connect.ts",
+        "line": 11
+      },
+      "package": "ui/mantine-ui/src/data",
+      "confidence": "heuristic",
+      "extractor": "typescript"
     },
     {
       "kind": "endpoint",
@@ -6814,6 +6850,16 @@
   ],
   "gaps": [
     {
+      "rule": "http-client-no-timeout",
+      "severity": "low",
+      "message": "fetch is called without a timeout and this client has no default, so a slow upstream can hang it forever.",
+      "location": {
+        "file": "ui/mantine-ui/src/data/api.ts",
+        "line": 61
+      },
+      "package": "ui/mantine-ui/src/data"
+    },
+    {
       "rule": "pprof-on-default-mux",
       "severity": "low",
       "message": "net/http/pprof is imported, which adds /debug/pprof/ to http.DefaultServeMux. Make sure that mux is not exposed publicly.",
@@ -6825,6 +6871,6 @@
     }
   ],
   "warnings": [
-    "skipped 96 generated files (use --include-generated to scan them)"
+    "skipped 99 generated files (use --include-generated to scan them)"
   ]
 }
