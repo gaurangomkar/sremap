@@ -410,8 +410,12 @@ func (r *Rule) route(f *File, c *Call) {
 		method = ""
 	}
 	role := r.Role
-	if role == "" {
+	if role == "" || role == "health?" {
+		// "health?" means health unless the path says something more exact
 		role = extract.RouteRole(full)
+		if r.Role == "health?" && role == "api" {
+			role = "health"
+		}
 	}
 	attrs := map[string]string{"role": role, "register": c.Callee}
 	if method != "" {
