@@ -19,7 +19,7 @@ func TestDependencies(t *testing.T) {
 		t.Errorf("expected dynamic attr, got %v", dyn.Attrs)
 	}
 	mustFind(t, res, inventory.KindDependency, "grpc", "inventory:9090")
-	mustFind(t, res, inventory.KindDependency, "sql", "postgres")
+	mustFind(t, res, inventory.KindDependency, "postgres", "postgres")
 	mustFind(t, res, inventory.KindDependency, "redis", "cache:6379")
 	mustFind(t, res, inventory.KindListener, "http", ":8080")
 	mustFind(t, res, inventory.KindListener, "http", ":9090")

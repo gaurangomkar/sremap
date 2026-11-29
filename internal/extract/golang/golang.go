@@ -187,7 +187,19 @@ func (fc *fileCtx) pos(n ast.Node) inventory.Location {
 	return inventory.Location{File: fc.src.Path, Line: p.Line}
 }
 
+// sqlDrivers maps database/sql driver names to the store behind them.
+var sqlDrivers = map[string]string{
+	"postgres": "postgres", "pgx": "postgres", "cloudsqlpostgres": "postgres",
+	"mysql": "mysql", "sqlite3": "sqlite", "sqlite": "sqlite",
+	"sqlserver": "sql", "mssql": "sql", "clickhouse": "clickhouse", "snowflake": "snowflake",
+}
+
 func (fc *fileCtx) add(k inventory.Kind, cat, name, detail string, n ast.Node, conf inventory.Confidence, attrs map[string]string) {
+	if k == inventory.KindDependency && cat == "sql" {
+		if c, ok := sqlDrivers[name]; ok {
+			cat = c
+		}
+	}
 	fc.res.Facts = append(fc.res.Facts, inventory.Fact{
 		Kind:       k,
 		Category:   cat,
