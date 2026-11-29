@@ -184,8 +184,10 @@ func resolve(v string) (string, bool) {
 	return out, dyn
 }
 
+var dashes = strings.NewReplacer("-", "", "_", "")
+
 func normKey(k string) string {
-	return strings.ToLower(strings.NewReplacer("-", "", "_", "").Replace(k))
+	return strings.ToLower(dashes.Replace(k))
 }
 
 var instanceRe = regexp.MustCompile(`^resilience4j\.(retry|circuitbreaker|ratelimiter|timelimiter|bulkhead)\.(?:instances|configs)\.([^.]+)\.`)

@@ -14,9 +14,13 @@ import (
 
 func norm(k string) string {
 	k = strings.ToLower(k)
-	k = strings.NewReplacer("_", "", "-", "", ".", "", ":", "").Replace(k)
+	k = keyNorm.Replace(k)
 	return strings.TrimPrefix(k, "@")
 }
+
+// keyNorm is built once: strings.NewReplacer per call was a tenth of
+// the CPU time on large repos.
+var keyNorm = strings.NewReplacer("_", "", "-", "", ".", "", ":", "")
 
 // isTimeoutKey matches timeout, connect_timeout, readTimeoutMs,
 // socketTimeoutMS, open_timeout and so on.
