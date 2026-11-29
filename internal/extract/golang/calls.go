@@ -2,9 +2,9 @@ package golang
 
 import (
 	"go/ast"
-	"net/url"
 	"strings"
 
+	"github.com/gaurangomkar/sremap/internal/extract"
 	"github.com/gaurangomkar/sremap/internal/inventory"
 )
 
@@ -178,16 +178,6 @@ func lookupCall(importPath, fn string) (callSpec, bool) {
 	return callSpec{}, false
 }
 
-// redactURL hides credentials in a URL literal.
-func redactURL(s string) string {
-	u, err := url.Parse(s)
-	if err != nil || u.User == nil {
-		return s
-	}
-	u.User = url.User("REDACTED")
-	return u.String()
-}
-
 func (fc *fileCtx) callTable(c *ast.CallExpr) {
 	p, fn, ok := fc.pkgRef(c.Fun)
 	if !ok {
@@ -204,7 +194,7 @@ func (fc *fileCtx) callTable(c *ast.CallExpr) {
 		a := c.Args[spec.arg]
 		if v, ok := fc.strValue(a); ok {
 			if spec.isURL {
-				v = redactURL(v)
+				v = extract.RedactURL(v)
 			}
 			name = v
 		} else if spec.kind == inventory.KindResilience {

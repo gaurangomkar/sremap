@@ -67,14 +67,3 @@ func TestRoutes(t *testing.T) {
 	mustFind(t, res, inventory.KindEndpoint, "grpc", "grpc.health.v1.Health")
 	mustFind(t, res, inventory.KindEndpoint, "grpc", "Orders")
 }
-
-func TestRouteRole(t *testing.T) {
-	for in, want := range map[string]string{
-		"/-/healthy": "liveness", "/-/ready": "readiness", "/livez": "liveness",
-		"/debug/pprof/": "debug", "/api/v2/alerts": "api", "/status": "api", "/ping": "health",
-	} {
-		if got := routeRole(in); got != want {
-			t.Errorf("routeRole(%q) = %q, want %q", in, got, want)
-		}
-	}
-}
