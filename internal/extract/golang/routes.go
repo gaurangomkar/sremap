@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/gaurangomkar/sremap/internal/extract"
 	"github.com/gaurangomkar/sremap/internal/inventory"
 )
 
@@ -20,28 +21,6 @@ var routeMethods = map[string]string{
 }
 
 var methodPrefix = regexp.MustCompile(`^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS) +`)
-
-// role patterns, checked in order against the route path.
-var roles = []struct {
-	role string
-	re   *regexp.Regexp
-}{
-	{"readiness", regexp.MustCompile(`(?i)(readyz|readiness|/-/ready|/ready\b)`)},
-	{"liveness", regexp.MustCompile(`(?i)(livez|liveness|/alive\b|/-/healthy)`)},
-	{"health", regexp.MustCompile(`(?i)(healthz|/health\b|/healthcheck|/ping\b)`)},
-	{"metrics", regexp.MustCompile(`(?i)/metrics\b`)},
-	{"debug", regexp.MustCompile(`(?i)/debug/`)},
-	{"reload", regexp.MustCompile(`(?i)/-/reload\b`)},
-}
-
-func routeRole(p string) string {
-	for _, r := range roles {
-		if r.re.MatchString(p) {
-			return r.role
-		}
-	}
-	return "api"
-}
 
 func (fc *fileCtx) routeCall(c *ast.CallExpr, stack []ast.Node) {
 	sel, ok := c.Fun.(*ast.SelectorExpr)
@@ -89,7 +68,7 @@ func (fc *fileCtx) routeCall(c *ast.CallExpr, stack []ast.Node) {
 			verb = strings.Join(vs, ",")
 		}
 	}
-	attrs := map[string]string{"role": routeRole(route), "register": m}
+	attrs := map[string]string{"role": extract.RouteRole(route), "register": m}
 	if verb != "" {
 		attrs["method"] = verb
 	}

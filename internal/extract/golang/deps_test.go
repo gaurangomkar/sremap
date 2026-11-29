@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/gaurangomkar/sremap/internal/extract"
 	"github.com/gaurangomkar/sremap/internal/inventory"
 )
 
@@ -64,10 +65,10 @@ func TestGaps(t *testing.T) {
 }
 
 func TestRedactURL(t *testing.T) {
-	if got := redactURL("amqp://guest:guest@rabbit:5672/"); strings.Contains(got, "guest:guest") {
+	if got := extract.RedactURL("amqp://guest:guest@rabbit:5672/"); strings.Contains(got, "guest:guest") {
 		t.Errorf("credentials not redacted: %s", got)
 	}
-	if got := redactURL("https://example.com/x"); got != "https://example.com/x" {
+	if got := extract.RedactURL("https://example.com/x"); got != "https://example.com/x" {
 		t.Errorf("unexpected change: %s", got)
 	}
 }
